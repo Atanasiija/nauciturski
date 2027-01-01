@@ -125,7 +125,7 @@ export const home = `
   <p class="krupno">Pridruži se potpuno besplatno. Šaljem ti turski koji se stvarno priča i sve novosti, da ništa ne propustiš.</p>
   ${site.newsletter ? `<form class="pisma-polje" data-forma="${site.newsletter}"><label for="pisma-mejl">Tvoj mejl</label>
     <div class="red"><input id="pisma-mejl" type="email" name="email_address" autocomplete="email" placeholder="ime@gmail.com" required><button class="dugme" type="submit">Pridruži se</button></div>
-    <p class="sitno" role="status">Mejl koristim samo za ova pisma. Odjaviš se jednim klikom.</p></form>` : `<!--email_off--><a class="dugme" href="mailto:${site.mejl}?subject=${encodeURIComponent('Želim u zajednicu')}&amp;body=${encodeURIComponent('Merhaba Atanasija! Želim da budem deo nauciturski zajednice i da mi šalješ novosti na ovaj mejl.')}">Pridruži se besplatno</a><!--/email_off-->
+    <p class="sitno" role="status"></p></form>` : `<!--email_off--><a class="dugme" href="mailto:${site.mejl}?subject=${encodeURIComponent('Želim u zajednicu')}&amp;body=${encodeURIComponent('Merhaba Atanasija! Želim da budem deo nauciturski zajednice i da mi šalješ novosti na ovaj mejl.')}">Pridruži se besplatno</a><!--/email_off-->
   <p class="sitno">Otvoriće ti se već napisan mejl. Samo ga pošalji i tu si.</p>`}</div>
   ${koverta}
 </section>
