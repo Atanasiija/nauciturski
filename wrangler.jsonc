@@ -2,6 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nauciturski",
   "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "nauciturski.com", "custom_domain": true },
+    { "pattern": "www.nauciturski.com", "custom_domain": true }
+  ],
   "build": { "command": "node build.mjs" },
   "assets": {
     "directory": "./dist/",
