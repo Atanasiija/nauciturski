@@ -62,6 +62,7 @@ ${intro ? `<div class="intro" aria-hidden="true"><i class="krilo levo"></i><i cl
     <a href="${koren}${put.kurs}"${klasa === 'kurs' ? ' aria-current="page"' : ''}>Plan kursa</a>
     <a href="${koren || put.dom}#o-meni" data-sek="o-meni">O meni</a>
     <a href="${koren || put.dom}#utisci" data-sek="utisci">Utisci</a>
+    <a href="${koren || put.dom}#zajednica" data-sek="zajednica">Zajednica</a>
     <a href="${koren || put.dom}#pitanja" data-sek="pitanja">Pitanja</a>
   </nav>
   <a class="dugme malo" href="${koren || put.dom}#clan">Postani član</a>
