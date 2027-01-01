@@ -6,6 +6,7 @@ export const site = {
   tiktok: 'https://www.tiktok.com/@nauciturski',
   cena: '',        // npr. '15 €'. Dok je prazno, na karti piše "objavljujem uskoro".
   kupi: '',        // link ka plaćanju. Dok je prazno, dugme vodi na Instagram.
+  objavljen: false, // true tek na dan objave: do tada Google i AI ne prikazuju sajt
   azurirano: '2027-01-01',
 };
 

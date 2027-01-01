@@ -41,7 +41,7 @@ pisi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http
 pisi('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${U}/sitemap.xml\n`);
 pisi('llms.txt', `# nauciturski\n\n> ${OPIS}\n\nPredaje Atanasija, koja je turski naučila živeći u Istanbulu. Objašnjenja su na srpskom (latinica), bez teških gramatičkih izraza. Besplatne lekcije: ${besplatno.map(l => `${l.br} ${l.naslov}`).join(', ')}.\n\n## Strane\n\n- [Početna](${U}/): o kursu, predavačici i česta pitanja\n- [Plan i program](${U}/kurs-turskog): svih 10 modula i 45 lekcija\n\n## Moduli\n\n${moduli.map(m => `- Modul ${m.br}, ${m.ime} (${m.lekcije.length} videa): na kraju ${m.umes}. Lekcije: ${m.lekcije.map(l => l[1]).join('; ')}.`).join('\n')}\n\n## Česta pitanja\n\n${pitanja.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Kontakt\n\n- Instagram: ${site.instagram}\n- TikTok: ${site.tiktok}\n`);
 pisi('_headers', `/*
-  X-Content-Type-Options: nosniff
+${site.objavljen ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()

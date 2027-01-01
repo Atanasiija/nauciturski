@@ -33,7 +33,7 @@ export const stranica = ({ putanja, naslov, opis, graf, telo, klasa = '', robots
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(naslov)}</title>
 ${P ? `<meta name="claude:search" content="Pregled prodajnog sajta za online kurs turskog nauciturski: početna strana i strana sa planom i programom, crveno, roze i krem, sa animiranim ilustracijama i mapom leta od Beograda do Istanbula.">\n` : ''}<meta name="description" content="${esc(opis)}">
-<meta name="robots" content="${robots}">
+<meta name="robots" content="${site.objavljen ? robots : 'noindex, nofollow'}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#E30A17">
 <meta property="og:type" content="website">

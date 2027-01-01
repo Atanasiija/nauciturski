@@ -8,7 +8,7 @@ Repozitorijum je javan: ovde ne idu plaćeni videi, slajdovi, priručnik, odgovo
 
 | Šta | Fajl |
 | --- | --- |
-| Cena, link za kupovinu, besplatni videi, utisci, pitanja, moduli i lekcije | `src/data.mjs` |
+| Da li je sajt objavljen (`objavljen`), cena, link za kupovinu, besplatni videi, utisci, pitanja, moduli i lekcije | `src/data.mjs` |
 | Tekst početne strane | `src/home.mjs` |
 | Tekst strane „Plan i program“ | `src/course.mjs` |
 | Ilustracije (prozor, mapa, poklon) | `src/scene.mjs` |
