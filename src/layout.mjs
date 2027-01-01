@@ -38,10 +38,10 @@ ${P ? `<meta name="claude:search" content="Pregled prodajnog sajta za online kur
 <meta property="og:title" content="${esc(naslov)}">
 <meta property="og:description" content="${esc(opis)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}/assets/img/og.png">
+<meta property="og:image" content="${site.url}/assets/img/podeli.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nauči turski. Onaj pravi. Turski online, na srpskom.">
+<meta property="og:image:alt" content="Nauči turski. Onaj pravi. Turski online, na našem jeziku.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${koren}assets/img/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${koren}assets/img/ikona-180.png">

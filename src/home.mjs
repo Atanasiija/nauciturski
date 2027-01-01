@@ -30,7 +30,7 @@ export const home = `
   <div class="zraci" aria-hidden="true"></div>
   <div class="hero-tekst">
     <h1><span class="red1">Nauči</span> <span class="red2">turski.</span> <span class="red3">Onaj pravi.</span></h1>
-    <p class="uvod"><strong>Online kurs turskog, ceo na srpskom.</strong> Od prve reči do serija bez titla, kroz rečenice koje se stvarno čuju u Istanbulu.</p>
+    <p class="uvod"><strong>Online kurs turskog, ceo na našem jeziku.</strong> Od prve reči do serija bez titla, kroz rečenice koje se stvarno čuju u Istanbulu.</p>
     <div class="dugmad"><a class="dugme" href="#besplatno">Probaj besplatno</a><a class="dugme prazno" href="#clan">Postani član</a></div>
     <ul class="dobitak"><li><a href="#besplatno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3l-5 3z"/></svg>3 lekcije na poklon</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3l5 3l-1.5-8"/></svg>Sertifikat</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-7 0-5-6 0 0c5-6 7 0 0 0"/></svg>Nagrada iznenađenja</a></li></ul>
   </div>
