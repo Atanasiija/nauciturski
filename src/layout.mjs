@@ -1,19 +1,14 @@
 import { site } from './data.mjs';
+import { lukovi } from './scene.mjs';
 
 // PREVIEW=1 pravi linkove sa .html, za pregled bez servera.
 const P = process.env.PREVIEW === '1';
 export const put = { dom: process.env.DOM || (P ? 'index.html' : './'), kurs: process.env.KURS || (P ? 'kurs-turskog.html' : 'kurs-turskog') };
 export const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const kupiLink = site.kupi || site.instagram;
-export const kupiTekst = site.kupi ? 'Kupi kurs' : 'Zaprati i saznaj prvi';
+export const kupiTekst = site.kupi ? 'Kupi kurs i postani član' : 'Zaprati i saznaj prvi';
 
 export const logo = (cls = '') => `<span class="logo ${cls}">nauči<b>turski</b></span>`;
-
-// Prozor sa turskim lukom, isti oblik kao na coverima videa.
-export const arch = (x, y, w, h) => {
-  const X = v => (x + v * w).toFixed(1), Y = v => (y + v * w).toFixed(1), b = y + h;
-  return `M${X(0)} ${b}V${Y(.43)}C${X(0)} ${Y(.25)} ${X(.15)} ${Y(.17)} ${X(.3)} ${Y(.125)}C${X(.4)} ${Y(.095)} ${X(.455)} ${Y(.06)} ${X(.5)} ${Y(0)}C${X(.545)} ${Y(.06)} ${X(.6)} ${Y(.095)} ${X(.7)} ${Y(.125)}C${X(.85)} ${Y(.17)} ${X(1)} ${Y(.25)} ${X(1)} ${Y(.43)}V${b}Z`;
-};
 
 // Kratka animacija koja se pusti tek kad je na ekranu ili ispod miša.
 export const klip = (ime, alt, mod = 'hover') =>
@@ -22,9 +17,10 @@ export const klip = (ime, alt, mod = 'hover') =>
 export const pitanjaHtml = lista => `<div class="pitanja">${lista.map(([q, a]) =>
   `<details name="faq"><summary><h3>${q}</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>${a}</p></details>`).join('')}</div>`;
 
+const kucica = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7l8 7v9h-5v-6H9v6H4z"/></svg>';
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 
-export const stranica = ({ putanja, naslov, opis, graf, telo, klasa = '', robots = 'index, follow, max-image-preview:large', koren = '' }) => {
+export const stranica = ({ putanja, naslov, opis, graf, telo, klasa = '', robots = 'index, follow, max-image-preview:large', koren = '', intro = false }) => {
   const url = site.url + putanja;
   return `<!DOCTYPE html>
 <html lang="sr-Latn">
@@ -45,34 +41,41 @@ ${P ? `<meta name="claude:search" content="Pregled prodajnog sajta za online kur
 <meta property="og:image" content="${site.url}/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nauči turski. Onaj pravi. Online kurs turskog za početnike.">
+<meta property="og:image:alt" content="Nauči turski. Onaj pravi. Turski online, na srpskom.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${koren}assets/img/ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${koren}assets/img/ikona-180.png">
 <link rel="preload" href="${koren}assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${koren}assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${koren}assets/stil.css">
 ${graf ? ld({ '@context': 'https://schema.org', '@graph': graf }) : ''}
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');${intro ? "try{if(sessionStorage.intro||location.hash)document.documentElement.classList.add('bez-intro');sessionStorage.intro=1}catch(e){}" : ''}</script>
 </head>
-<body class="${klasa}">
+<body class="${klasa}" id="vrh">
+${lukovi}
 <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+${intro ? `<div class="intro" aria-hidden="true"><i class="krilo levo"></i><i class="krilo desno"></i><div class="intro-rec"><span class="wm">${'nauciturski'.split('').map((c, i) => `<b style="--i:${i}">${c}</b>`).join('')}<i></i></span><span class="intro-selam">Selam!</span></div></div>` : ''}
 <header class="vrh">
-  <a href="${koren || put.dom}" aria-label="nauciturski, početna">${logo()}</a>
-  <nav aria-label="Glavni meni">
-    <a href="${koren}${put.kurs}">Plan kursa</a>
-    <a href="${koren || put.dom}#o-meni">O meni</a>
-    <a href="${koren || put.dom}#utisci">Utisci</a>
-    <a href="${koren || put.dom}#pitanja">Pitanja</a>
+  <a class="vrh-logo" href="${koren || put.dom}#vrh" aria-label="nauciturski, početna">${logo()}</a>
+  <nav id="meni" aria-label="Glavni meni">
+    <a href="${koren || put.dom}#vrh" data-sek="vrh">${kucica}Početna</a>
+    <a href="${koren}${put.kurs}"${klasa === 'kurs' ? ' aria-current="page"' : ''}>Plan kursa</a>
+    <a href="${koren || put.dom}#o-meni" data-sek="o-meni">O meni</a>
+    <a href="${koren || put.dom}#utisci" data-sek="utisci">Utisci</a>
+    <a href="${koren || put.dom}#pitanja" data-sek="pitanja">Pitanja</a>
   </nav>
-  <a class="dugme malo" href="${koren || put.dom}#upis">Upiši se</a>
+  <a class="dugme malo" href="${koren || put.dom}#clan">Postani član</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="meni" aria-label="Meni"><i></i><i></i></button>
 </header>
+<button class="krug muzika" type="button" aria-pressed="false" aria-label="Muzika" data-saz="${koren}assets/saz.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nota" d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path class="precrtaj" d="M3 3l18 18"/></svg></button>
+<a class="krug gore" href="#vrh" aria-label="Nazad na vrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7l7 7"/></svg></a>
 <main id="sadrzaj">
 ${telo}
 </main>
 <footer class="dno">
-  <p class="pozdrav" lang="tr">Görüşürüz!</p>
+  <div class="kraj"><p class="wm">nauciturski<i></i></p><p class="pozdrav" lang="tr">Görüşürüz!</p><a href="${koren || put.dom}#besplatno">sledeće: tvoja prva lekcija</a></div>
   <div class="dno-red">
-    <p>${logo('svetli')}<br>Online kurs turskog jezika za početnike, na srpskom.</p>
+    <p>${logo('svetli')}<br>Turski online, na srpskom. Od prve reči do serija bez titla.</p>
     <nav aria-label="Linkovi na dnu">
       <a href="${koren}${put.kurs}">Plan i program</a>
       <a href="${koren || put.dom}#besplatno">Besplatne lekcije</a>

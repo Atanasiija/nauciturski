@@ -18,22 +18,21 @@
   });
 
   // ---- ulazak sekcija ----
-  const ulaz = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vidi'); ulaz.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
-  $$('.plocica, .lekcija, .razglednica, .sertifikat, .poklon, .karta, .polaroidi, .linija, .koraci li, .m-glava, .m-lekcije li').forEach(e => { e.classList.add('ulaz'); ulaz.observe(e); });
+  const ulaz = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vidi'); ulaz.unobserve(e.target); } }), { threshold: .08 });
+  $$('.plocica, .lekcija, .razglednica, .sertifikat, .poklon, .karta, .polasci, .mreza, .modul').forEach(e => { e.classList.add('ulaz'); ulaz.observe(e); });
+
+  const kraj = $('.kraj');
+  if (kraj) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { kraj.classList.add('vidi'); o.disconnect(); } }, { threshold: .6 }).observe(kraj);
 
   // ---- hero ----
   $$('.rec').forEach(b => b.addEventListener('click', () => {
     const s = $('span', b), t = b.dataset.prevod; b.dataset.prevod = s.textContent; s.textContent = t;
     s.lang = b.classList.toggle('prevedeno') ? 'sr-Latn' : 'tr';
   }));
-  const slika = $('.hero-slika');
-  if (slika && mis && !mirno) {
-    const slojevi = $$('[data-dubina]', slika);
-    $('.hero').addEventListener('pointermove', e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      slojevi.forEach(s => { s.style.transform = `translate(${x * s.dataset.dubina}px, ${y * s.dataset.dubina * .6}px)`; });
-    });
-  }
+  $$('.foto').forEach(f => f.addEventListener('click', () => f.classList.toggle('on')));
+  // scena u prozoru miruje kad nije na ekranu
+  const scena = $('.scena');
+  if (scena) new IntersectionObserver(([e]) => scena.getAnimations({ subtree: true }).forEach(a => e.isIntersecting ? a.play() : a.pause())).observe(scena);
 
   // ---- "zvuči poznato" ----
   const mamci = $$('.mamci-lista li');
@@ -104,10 +103,68 @@
 
   // ---- plan kursa: brodić prati modul na kome si ----
   const traka = $('.stanice');
+  let drzi = 0, plovi = () => {};
   if (traka) {
-    const veze = $$('a', traka), brod = $('.brodic'), unutra = $('.stanice-in'), mod = $$('.modul');
-    const idi = i => { const a = veze[i]; veze.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); brod.style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2}px)`; unutra.scrollTo({ left: a.offsetLeft - unutra.clientWidth / 2, behavior: mirno ? 'auto' : 'smooth' }); };
-    const o = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) idi(mod.indexOf(e.target)); }), { rootMargin: '-45% 0px -50% 0px' });
-    mod.forEach(m => o.observe(m)); idi(0);
+    const veze = $$('a', traka), brod = $('.brodic'), mod = $$('.modul');
+    plovi = i => { const a = veze[i]; veze.forEach((x, j) => j === i ? x.setAttribute('aria-current', 'true') : x.removeAttribute('aria-current')); brod.style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2}px)`; };
+    const gde = () => { if (Date.now() < drzi) return; let n = 0; mod.forEach((m, i) => { if (m.getBoundingClientRect().top < innerHeight * .4) n = i; }); plovi(n); };
+    addEventListener('scroll', gde, { passive: true }); addEventListener('resize', gde); gde();
   }
+
+  // ---- linkovi ka sekcijama: daleke mete preskaču sve između, pa se ne prolazi kroz mapu ni kroz module ----
+  const vrhOd = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; }; // bez animacije ulaska
+  const idiNa = (id, glatko = true) => {
+    const m = id === 'vrh' ? document.body : document.getElementById(id); if (!m) return false;
+    const y = id === 'vrh' ? 0 : Math.max(0, vrhOd(m) - (parseFloat(getComputedStyle(m).scrollMarginTop) || (m.matches('section') ? 60 : 100)));
+    const put = y - scrollY;
+    if (Math.abs(put) > innerHeight * 1.2) scrollTo({ top: y - Math.sign(put) * innerHeight * .3, behavior: 'instant' });
+    scrollTo({ top: y, behavior: mirno || !glatko ? 'instant' : 'smooth' });
+    return true;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="#"]'); if (!a || e.ctrlKey || e.metaKey) return;
+    const u = new URL(a.href); if (u.pathname !== location.pathname || u.host !== location.host) return;
+    const id = u.hash.slice(1);
+    if (a.closest('.stanice')) { drzi = Date.now() + 900; plovi($$('.stanice a').indexOf(a)); }
+    if (idiNa(id)) { e.preventDefault(); history.replaceState(null, '', id === 'vrh' ? location.pathname : u.hash); if (id !== 'vrh') { const m = document.getElementById(id); m.tabIndex = -1; m.focus({ preventScroll: true }); } }
+  });
+
+  // ---- meni ----
+  const vrh = $('.vrh'), burger = $('.burger');
+  const meni = on => { vrh.classList.toggle('otvoren', on); burger.setAttribute('aria-expanded', on); };
+  burger.addEventListener('click', () => meni(!vrh.classList.contains('otvoren')));
+  document.addEventListener('click', e => { if (!e.target.closest('.burger')) meni(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') meni(false); });
+  const sekcije = $$('[data-sek]', vrh).map(a => [a, a.dataset.sek === 'vrh' ? $('.hero') : document.getElementById(a.dataset.sek)]).filter(x => x[1]), gore = $('.gore');
+  const prati = () => {
+    gore.classList.toggle('vidi', scrollY > innerHeight * 1.2);
+    sekcije.forEach(([a, s]) => { const r = s.getBoundingClientRect(), on = r.top < innerHeight * .45 && r.bottom > innerHeight * .45; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', prati, { passive: true }); prati();
+
+  // ---- muzika: pregledač je pušta tek posle prvog dodira; izbor se pamti ----
+  const mz = $('.muzika');
+  if (mz) {
+    const pamti = v => { try { if (v === undefined) return localStorage.muzika; localStorage.muzika = v; } catch { } };
+    const z = new Audio(); z.loop = true; z.preload = 'none'; z.src = mz.dataset.saz;
+    const pokazi = () => { mz.setAttribute('aria-pressed', !z.paused); mz.setAttribute('aria-label', z.paused ? 'Pusti muziku' : 'Ugasi muziku'); };
+    z.addEventListener('play', pokazi); z.addEventListener('pause', pokazi);
+    const prvi = e => { if (mz.contains(e.target)) return skini(); z.play().then(skini).catch(() => {}); };
+    const skini = () => ['click', 'keydown'].forEach(t => removeEventListener(t, prvi));
+    if (pamti() !== 'ne') { ['click', 'keydown'].forEach(t => addEventListener(t, prvi)); z.play().then(skini).catch(() => {}); }
+    mz.addEventListener('click', () => { if (z.paused) { z.play().catch(() => {}); pamti('da'); } else { z.pause(); pamti('ne'); } });
+    let vrati = false;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { vrati = !z.paused; z.pause(); } else if (vrati) z.play().catch(() => {}); });
+    const p = $('.plejer'); if (p) { let bilo = false; $$('[data-video]').forEach(b => b.addEventListener('click', () => { bilo = !z.paused; z.pause(); skini(); })); p.addEventListener('close', () => { if (bilo) z.play().catch(() => {}); }); }
+  }
+
+  // ---- pitanje: kopira tekst i otvara poruke na Instagramu ----
+  const pf = $('.pitaj-polje');
+  if (pf) pf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const s = $('[role=status]', pf), w = open('', '_blank');
+    try { await navigator.clipboard.writeText($('textarea', pf).value); s.textContent = 'Kopirano! Nalepi pitanje u poruku i pošalji.'; }
+    catch { s.textContent = 'Kopiraj pitanje iz polja, pa ga nalepi u poruku.'; }
+    if (w) { w.opener = null; w.location = pf.dataset.poruka; } else location = pf.dataset.poruka;
+  });
 })();

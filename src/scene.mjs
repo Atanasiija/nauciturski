@@ -1,6 +1,11 @@
 // Ilustracije nacrtane u kodu: hero prozor, mapa, poklon, sertifikat.
-import { arch } from './layout.mjs';
 import { readFileSync } from 'node:fs';
+// Prozor sa turskim lukom, isti oblik kao na coverima videa.
+export const arch = (x, y, w, h) => {
+  const X = v => (x + v * w).toFixed(1), Y = v => (y + v * w).toFixed(1), b = y + h;
+  return `M${X(0)} ${b}V${Y(.43)}C${X(0)} ${Y(.25)} ${X(.15)} ${Y(.17)} ${X(.3)} ${Y(.125)}C${X(.4)} ${Y(.095)} ${X(.455)} ${Y(.06)} ${X(.5)} ${Y(0)}C${X(.545)} ${Y(.06)} ${X(.6)} ${Y(.095)} ${X(.7)} ${Y(.125)}C${X(.85)} ${Y(.17)} ${X(1)} ${Y(.25)} ${X(1)} ${Y(.43)}V${b}Z`;
+};
+
 const D = '#2B0A10', M = '#FFF8F3', L = '#FFE4E0', S = '#F5B700', R = '#E30A17', N = '#A30D22', C = '#0E8C8C';
 const o = (w = 6) => `stroke="${D}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
@@ -19,29 +24,26 @@ const dim = [0, 1, 2].map(i => `<circle class="dim d${i}" cx="9" cy="-150" r="15
 const caj = `<path d="M-74 92Q0 118 74 92Q70 78 0 78Q-70 78 -74 92Z" fill="${M}" ${o()}/><path d="M-36 -62C-36 -20 -18 -16 -20 10C-22 34 -40 40 -34 84H34C40 40 22 34 20 10C18 -16 36 -20 36 -62Z" fill="#DCEFF0" ${o()}/><path d="M-33 -38C-31 -16 -17 -12 -18 10C-20 34 -36 42 -31 80H31C36 42 20 34 18 10C17 -12 31 -16 33 -38Z" fill="#B5391B"/><path d="M-36 -62C-36 -20 -18 -16 -20 10C-22 34 -40 40 -34 84H34C40 40 22 34 20 10C18 -16 36 -20 36 -62Z" fill="none" ${o()}/><path d="M-36 -56H36" ${o(4)}/><path class="para p0" d="M-12 -84q-14 -18 0 -36t0 -36" fill="none" ${o(5)}/><path class="para p1" d="M14 -84q-14 -18 0 -36t0 -36" fill="none" ${o(5)}/>`;
 const maca = `<path class="rep" d="M96 30C160 40 190 10 176 -30" fill="none" stroke="${D}" stroke-width="40" stroke-linecap="round"/><path class="rep" d="M96 30C160 40 190 10 176 -30" fill="none" stroke="#F2A03D" stroke-width="28" stroke-linecap="round"/><ellipse class="dise" cx="20" cy="8" rx="120" ry="56" fill="#F2A03D" ${o()}/><path d="M0 -44l-6 34M34 -46l-4 34M68 -38l-4 30" stroke="#C96F1C" stroke-width="8" stroke-linecap="round"/><path d="M-150 -12L-146 -66L-112 -42ZM-46 -12L-50 -66L-84 -42Z" fill="#F2A03D" ${o()}/><ellipse cx="-98" cy="4" rx="62" ry="50" fill="#F2A03D" ${o()}/><path d="M-130 2q12 12 24 0M-90 2q12 12 24 0M-104 18q6 8 12 0" fill="none" ${o(5)}/><path d="M-103 14h10l-5 6z" fill="${R}"/><path d="M-60 60q26 -12 52 0" fill="none" ${o()}/>`;
 
+// Hero prozor: svaki deo koji se pomera je zaseban sloj, pa ga pomera grafička kartica i slika ne secka.
 const AX = 36, AY = 30, AW = 888, AH = 1090, P = arch(AX, AY, AW, AH);
-export const hero = `<svg class="prozor" viewBox="0 0 960 1120" aria-hidden="true" focusable="false">
-<defs><clipPath id="luk"><path d="${P}"/></clipPath><linearGradient id="nebo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A9A4"/><stop offset=".62" stop-color="#FFDCC4"/></linearGradient></defs>
-<path d="${P}" transform="translate(20 20)" fill="${D}" stroke="${D}" stroke-width="44"/>
-<path d="${P}" fill="${S}" stroke="${D}" stroke-width="58" stroke-linejoin="round"/><path d="${P}" fill="none" stroke="${S}" stroke-width="38" stroke-linejoin="round"/>
-<g clip-path="url(#luk)">
-<rect width="960" height="1120" fill="url(#nebo)"/>
-<g data-dubina="8"><g class="sunce"><circle cx="600" cy="420" r="150" fill="${S}" ${o()}/></g>
-<g class="oblak"><path d="M110 330q0 -40 44 -40q16 -44 62 -34q46 -10 58 34q44 0 44 40Z" fill="${M}" ${o()}/></g>
-<g class="oblak o2"><path d="M690 230q0 -30 34 -30q14 -34 48 -26q36 -8 46 26q34 0 34 30Z" fill="${M}" ${o()}/></g></g>
-<g class="nebo-avion"><path d="M-46 0H-420" stroke="${D}" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round"/>${avion(1.15)}</g>
-<g data-dubina="14">${dzamija(330, 700, 1.05, '#EE8F8B')}<path d="M-20 700Q160 640 320 668T660 660T990 640V760H-20Z" fill="#F2A29E"/>${dzamija(742, 690, .62, '#E9807D')}</g>
+const sloj = (crtez, cls = '') => `<svg class="sloj ${cls}" viewBox="0 0 960 1120" aria-hidden="true" focusable="false">${crtez}</svg>`;
+export const lukovi = `<svg class="lukovi" width="0" height="0" aria-hidden="true"><clipPath id="luk" clipPathUnits="objectBoundingBox"><path transform="scale(${1 / 960} ${1 / 1120})" d="${P}"/></clipPath><clipPath id="luk-foto" clipPathUnits="objectBoundingBox"><path transform="scale(.001 .0008)" d="${arch(0, 0, 1000, 1250)}"/></clipPath></svg>`;
+export const hero = `<div class="prozor">${sloj(`<path d="${P}" transform="translate(20 20)" fill="${D}" stroke="${D}" stroke-width="44"/><path d="${P}" fill="${S}" stroke="${D}" stroke-width="58" stroke-linejoin="round"/><path d="${P}" fill="none" stroke="${S}" stroke-width="38" stroke-linejoin="round"/>`, 'ram')}
+<div class="scena">
+${sloj(`<defs><linearGradient id="nebo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A9A4"/><stop offset=".62" stop-color="#FFDCC4"/></linearGradient></defs><rect width="960" height="1120" fill="url(#nebo)"/><circle cx="600" cy="410" r="150" fill="${S}" ${o()}/>`)}
+${sloj(`<path d="M110 330q0 -40 44 -40q16 -44 62 -34q46 -10 58 34q44 0 44 40Z" fill="${M}" ${o()}/>`, 's-oblak')}
+${sloj(`<path d="M690 230q0 -30 34 -30q14 -34 48 -26q36 -8 46 26q34 0 34 30Z" fill="${M}" ${o()}/>`, 's-oblak o2')}
+${sloj(`<path d="M-46 0H-420" stroke="${D}" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round"/>${avion(1.15)}`, 's-avion')}
+${sloj(`${dzamija(330, 700, 1.05, '#EE8F8B')}<path d="M-20 700Q160 640 320 668T660 660T990 640V760H-20Z" fill="#F2A29E"/>${dzamija(742, 690, .62, '#E9807D')}
 ${galeb(250, 440, 1, 0)}${galeb(372, 520, .7, 1)}${galeb(770, 540, .8, 2)}
 <rect y="716" width="960" height="420" fill="#86C8CC"/><path d="M-20 716H980" ${o()}/>
-<path class="talas" d="M60 770q20 -14 40 0t40 0M420 800q20 -14 40 0t40 0M700 766q20 -14 40 0t40 0M220 870q20 -14 40 0t40 0M560 880q20 -14 40 0t40 0" fill="none" stroke="${M}" stroke-width="7" stroke-linecap="round"/>
-<g class="ferry" ><g transform="translate(0 806) scale(1.12)">${dim}${trajekt}</g></g>
-<g data-dubina="-10">${kuca(-30, 640, 130, 420, '#8FC4E8', N)}${kuca(108, 720, 122, 360, S, R)}${galata(820, 1040, 1.02)}${kuca(872, 800, 130, 300, '#F3A3A0', N)}${kuca(636, 860, 112, 260, C, R)}</g>
+<path d="M60 770q20 -14 40 0t40 0M420 800q20 -14 40 0t40 0M700 766q20 -14 40 0t40 0M220 870q20 -14 40 0t40 0M560 880q20 -14 40 0t40 0" fill="none" stroke="${M}" stroke-width="7" stroke-linecap="round"/>`)}
+${sloj(`<g transform="translate(0 806) scale(1.12)"><circle cx="4" cy="-152" r="15" fill="${M}" ${o(4)}/><circle cx="-26" cy="-176" r="21" fill="${M}" ${o(4)}/>${trajekt}</g>`, 's-trajekt')}
+${sloj(`${kuca(-30, 640, 130, 420, '#8FC4E8', N)}${kuca(108, 720, 122, 360, S, R)}${galata(820, 1040, 1.02)}${kuca(872, 800, 130, 300, '#F3A3A0', N)}${kuca(636, 860, 112, 260, C, R)}
 <path d="M-20 1000H980V1140H-20Z" fill="#B86A3C" ${o()}/><path d="M-20 1036H980" ${o(4)}/>
-<g transform="translate(250 912)">${caj}</g><g transform="translate(520 972)">${maca}</g>
-<g class="kapak levi"><path d="M30 0H480V1130H30Z" fill="${N}" ${o(8)}/><path d="M110 330H430V640H110ZM110 690H430V1060H110Z" fill="#8A0819" ${o(6)}/><circle cx="452" cy="660" r="16" fill="${S}" ${o(5)}/></g>
-<g class="kapak desni"><path d="M480 0H930V1130H480Z" fill="${N}" ${o(8)}/><path d="M530 330H850V640H530ZM530 690H850V1060H530Z" fill="#8A0819" ${o(6)}/><circle cx="508" cy="660" r="16" fill="${S}" ${o(5)}/></g>
-</g>
-<path d="${P}" fill="none" ${o(11)}/></svg>`;
+<g transform="translate(250 912)">${caj}</g><g transform="translate(520 972)">${maca}</g>`)}
+</div>
+${sloj(`<path d="${P}" fill="none" ${o(11)}/>`)}</div>`;
 
 // ---- mapa ----
 const { d, c, r: dunav } = JSON.parse(readFileSync(new URL('./map.json', import.meta.url)));

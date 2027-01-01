@@ -6,9 +6,28 @@ export const site = {
   tiktok: 'https://www.tiktok.com/@nauciturski',
   cena: '',        // npr. '15 €'. Dok je prazno, na karti piše "objavljujem uskoro".
   kupi: '',        // link ka plaćanju. Dok je prazno, dugme vodi na Instagram.
+  poruka: 'https://ig.me/m/nauciturski', // otvara poruke na Instagramu
   objavljen: false, // true tek na dan objave: do tada Google i AI ne prikazuju sajt
   azurirano: '2027-01-01',
 };
+
+// Kursevi. `spreman: true` tek kad kurs stvarno postoji.
+export const kursevi = [
+  { ime: 'Osnovni nivo', opis: 'Od prvog slova do prvog pravog razgovora.', spreman: true },
+  { ime: 'Srednji nivo', opis: 'Duže priče, brži sagovornici, manje razmišljanja.' },
+  { ime: 'Napredni nivo', opis: 'Da pričaš opušteno, o bilo čemu.' },
+  { ime: 'Turski kroz serije', opis: 'Scena po scena, bez titla.' },
+];
+
+// Fotke iz Istanbula i po jedna reč uz svaku.
+export const fotke = [
+  ['kula', 'Kula Galata i dva crvena srca', 'kule', 'kula'],
+  ['kisobrani', 'Ulica pokrivena šarenim kišobranima', 'şemsiye', 'kišobran'],
+  ['macka', 'Narandžasta mačka na stolu u kafiću', 'kedi', 'mačka'],
+  ['lampe', 'Šarene staklene lampe na čaršiji', 'lamba', 'lampa'],
+  ['sokak', 'Kaldrmisana ulica sa starim crvenim autom', 'sokak', 'ulica'],
+  ['nazar', 'Plavo oko protiv uroka okačeno na drvo', 'nazar', 'urok'],
+];
 
 // Besplatne lekcije. Kad snimci budu gotovi, upiši adresu videa u `video` i dugme samo proradi.
 export const besplatno = [
@@ -26,15 +45,15 @@ export const utisci = [
 ];
 
 export const pitanja = [
-  ['Šta je nauciturski?', 'nauciturski je online kurs turskog jezika za početnike, ceo na srpskom. Ima 45 kratkih video lekcija u 10 modula, pitanja posle svake lekcije i testove posle modula. Predaje ga Atanasija, koja je turski naučila živeći u Istanbulu.'],
-  ['Da li mi treba predznanje?', 'Ne treba. Kurs kreće od slova i izgovora i vodi te do razgovora o tome šta radiš, šta si radio ili radila juče i šta planiraš. Ako govoriš srpski, već znaš na desetine turskih reči: čarapa, jastuk, komšija, kašika.'],
-  ['Koliko traje kurs?', 'Kurs ima oko četiri i po sata videa, podeljenih na 45 lekcija od po 4 do 8 minuta. Učiš svojim tempom. Ako pogledaš jednu lekciju dnevno, prelaziš ceo kurs za oko mesec i po dana.'],
+  ['Šta je nauciturski?', 'nauciturski je mesto gde se turski uči online, ceo na srpskom. Kursevi idu po nivoima: prvi je osnovni nivo, a srednji, napredni i turski kroz serije su u pripremi. Predaje Atanasija, koja je turski naučila živeći u Istanbulu.'],
+  ['Od kog nivoa da krenem?', 'Ako turski tek počinješ, kreni od osnovnog nivoa. Vodi te od slova i izgovora do razgovora o tome šta radiš, šta je bilo juče i šta planiraš. Predznanje ti ne treba: ako govoriš srpski, već znaš na desetine turskih reči, kao što su čarapa, jastuk, komšija i kašika.'],
+  ['Koliko vremena mi treba?', 'Dovoljno ti je 15 minuta dnevno. Osnovni nivo ima 45 lekcija od po 4 do 8 minuta, pa uz jednu lekciju dnevno ceo nivo prelaziš za oko mesec i po dana. Učiš kad ti odgovara, svojim tempom.'],
   ['Po čemu se razlikuje od udžbenika i aplikacija?', 'Učiš rečenice koje se danas stvarno čuju u Istanbulu: u kafiću, taksiju, na pijaci i u serijama. Sve je objašnjeno na srpskom, kroz ono što srpski i turski već dele, i bez teških gramatičkih izraza.'],
-  ['Da li je turski težak za nas?', 'Lakši je nego što izgleda. Turski se čita kako se piše, nema muški, ženski i srednji rod, a u srpskom već postoji mnogo reči iz turskog. Najviše vežbe traže nastavci, pa im kurs posvećuje najviše primera.'],
-  ['Da li dobijam sertifikat?', 'Da. Posle završnog testa dobijaš sertifikat nauciturski sa svojim imenom, kao potvrdu da si prešao ili prešla osnovni nivo. To nije državno priznata diploma, već potvrda da si završio ili završila kurs.'],
-  ['Mogu li da probam pre kupovine?', 'Možeš. Prve tri lekcije su besplatne: pregled kursa, „Već znaš turski“ i „Slova koja već znaš“. Ostale 42 lekcije otključavaju se kupovinom kursa.'],
+  ['Da li je turski težak za nas?', 'Lakši je nego što izgleda. Turski se čita kako se piše, nema muški, ženski i srednji rod, a u srpskom već postoji mnogo reči iz turskog. Za nastavke, koji traže najviše vežbe, kurs ima najviše primera.'],
+  ['Da li dobijam sertifikat?', 'Da. Posle završnog testa dobijaš sertifikat nauciturski sa svojim imenom, kao potvrdu da si prešao ili prešla nivo. Sertifikat izdaje nauciturski i nije državna diploma.'],
+  ['Mogu li da probam pre kupovine?', 'Možeš. Prve tri lekcije osnovnog nivoa su besplatne: pregled kursa, „Već znaš turski“ i „Slova koja već znaš“. Sve ostale se otključavaju kad postaneš član.'],
   ['Govorim hrvatski, bosanski ili crnogorski. Da li je kurs i za mene?', 'Jeste. Objašnjenja su na srpskom, latinicom, pa ih bez problema pratiš i iz Hrvatske, Bosne i Hercegovine i Crne Gore. Turcizmi na koje se kurs oslanja poznati su u celom regionu.'],
-  ['Koliko košta kurs?', 'Cenu objavljujem kad kurs izađe, prvo na Instagramu @nauciturski. Plaćaćeš jednom, bez mesečne pretplate.'],
+  ['Kako da postanem član i koliko košta?', 'Izabereš kurs, platiš jednom i učiš svojim tempom, bez mesečne pretplate. Cenu i početak upisa prvo objavljujem na Instagramu @nauciturski.'],
 ];
 
 // boja: 0 crvena, 1 roze, 2 nar, 3 krem (isto kao na coverima)
