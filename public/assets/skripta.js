@@ -48,11 +48,14 @@
 
   // ---- "zvuči poznato" ----
   const mamci = $$('.mamci-lista li');
+  let kreni;
   const otvori = li => {
     mamci.forEach(x => {
       const on = x === li; x.classList.toggle('on', on); $('button', x).setAttribute('aria-expanded', on);
-      const v = $('.klip', x); on ? (v._u !== false && pusti(v)) : v.pause();
+      const v = $('.klip', x); if (!on) v.pause();
     });
+    // video kreće tek kad se boje i visina promene, da prelaz ne zapne
+    clearTimeout(kreni); kreni = setTimeout(() => { const v = $('.klip', li); if (li.classList.contains('on') && v._u !== false) pusti(v); }, 350);
   };
   mamci.forEach(li => { const b = $('button', li); b.addEventListener('click', () => otvori(li)); if (mis) b.addEventListener('pointerenter', () => otvori(li)); });
 
