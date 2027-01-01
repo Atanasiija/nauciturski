@@ -6,8 +6,8 @@ import { home } from './src/home.mjs';
 import { course } from './src/course.mjs';
 
 const U = site.url, ja = { '@id': U + '/#atanasija' }, org = { '@id': U + '/#nauciturski' }, kurs = { '@id': U + '/#kurs' };
-const OPIS = 'Online kurs turskog jezika za početnike na srpskom: 45 kratkih videa, testovi i sertifikat. Uči turski koji se stvarno priča u Istanbulu. Prve 3 lekcije su besplatne.';
-const OPIS2 = 'Ceo plan kursa turskog za početnike: 10 modula i 45 video lekcija, od slova i izgovora do cenkanja, taksija i fraza iz serija. Pogledaj sve teme.';
+const OPIS = 'Online kurs turskog jezika na srpskom, po nivoima: kratki videi, testovi i sertifikat. Uči turski koji se stvarno priča u Istanbulu. Prve 3 lekcije su besplatne.';
+const OPIS2 = 'Plan i program kursa turskog, osnovni nivo: 10 modula i 45 video lekcija, od slova i izgovora do cenkanja, taksija i fraza iz serija. Pogledaj sve teme.';
 
 const osnovno = [
   { '@type': 'Organization', ...org, name: 'nauciturski', alternateName: ['nauči turski', 'nauciturski.com'], url: U + '/', logo: U + '/assets/img/ikona-512.png', founder: ja, sameAs: [site.instagram, site.tiktok] },
@@ -15,7 +15,7 @@ const osnovno = [
   { '@type': 'WebSite', '@id': U + '/#sajt', url: U + '/', name: 'nauciturski', inLanguage: 'sr-Latn', publisher: org },
 ];
 const kursLd = {
-  '@type': 'Course', ...kurs, name: 'Kurs turskog za početnike: osnovni nivo', description: OPIS, url: U + '/kurs-turskog', image: U + '/assets/img/og.png',
+  '@type': 'Course', ...kurs, name: 'Kurs turskog jezika: osnovni nivo', description: OPIS2, url: U + '/kurs-turskog', image: U + '/assets/img/og.png',
   provider: org, inLanguage: 'sr-Latn', about: { '@type': 'Language', name: 'Turski jezik', alternateName: 'tr' }, educationalLevel: 'Početni', teaches: moduli.map(m => `${m.ime}: ${m.umes}`),
   coursePrerequisites: 'Nije potrebno predznanje', educationalCredentialAwarded: 'Sertifikat nauciturski za osnovni nivo',
   hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT4H30M', instructor: ja },
@@ -32,14 +32,14 @@ mkdirSync('dist', { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 const pisi = (f, s) => writeFileSync('dist/' + f, s);
 
-pisi('index.html', stranica({ putanja: '/', naslov: 'Online kurs turskog jezika za početnike | nauciturski', opis: OPIS, klasa: 'pocetna', telo: home, graf: [...osnovno, kursLd, faqLd(pitanja, U + '/')] }));
-pisi('kurs-turskog.html', stranica({ putanja: '/kurs-turskog', naslov: 'Kurs turskog za početnike: plan i program, 45 lekcija | nauciturski', opis: OPIS2, klasa: 'kurs', telo: course,
+pisi('index.html', stranica({ putanja: '/', naslov: 'Online kurs turskog jezika na srpskom | nauciturski', opis: OPIS, klasa: 'pocetna', intro: true, telo: home, graf: [...osnovno, kursLd, faqLd(pitanja, U + '/')] }));
+pisi('kurs-turskog.html', stranica({ putanja: '/kurs-turskog', naslov: 'Kurs turskog, osnovni nivo: plan i program | nauciturski', opis: OPIS2, klasa: 'kurs', telo: course,
   graf: [...osnovno, kursLd, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: U + '/' }, { '@type': 'ListItem', position: 2, name: 'Plan i program', item: U + '/kurs-turskog' }] }] }));
 pisi('404.html', stranica({ putanja: '/404', naslov: 'Ova strana ne postoji | nauciturski', opis: 'Strana nije pronađena.', robots: 'noindex', koren: '/', klasa: 'greska', telo: `<section class="k-kraj crvena"><h1 lang="tr">Yok!</h1><p>To na turskom znači „nema“. Ove strane nema, ali kurs je tu.</p><div class="dugmad"><a class="dugme" href="/">Nazad na početnu</a><a class="dugme prazno" href="/${put.kurs}">Plan kursa</a></div></section>` }));
 
 pisi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/kurs-turskog'].map(p => `<url><loc>${U}${p}</loc><lastmod>${site.azurirano}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 pisi('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${U}/sitemap.xml\n`);
-pisi('llms.txt', `# nauciturski\n\n> ${OPIS}\n\nPredaje Atanasija, koja je turski naučila živeći u Istanbulu. Objašnjenja su na srpskom (latinica), bez teških gramatičkih izraza. Besplatne lekcije: ${besplatno.map(l => `${l.br} ${l.naslov}`).join(', ')}.\n\n## Strane\n\n- [Početna](${U}/): o kursu, predavačici i česta pitanja\n- [Plan i program](${U}/kurs-turskog): svih 10 modula i 45 lekcija\n\n## Moduli\n\n${moduli.map(m => `- Modul ${m.br}, ${m.ime} (${m.lekcije.length} videa): na kraju ${m.umes}. Lekcije: ${m.lekcije.map(l => l[1]).join('; ')}.`).join('\n')}\n\n## Česta pitanja\n\n${pitanja.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Kontakt\n\n- Instagram: ${site.instagram}\n- TikTok: ${site.tiktok}\n`);
+pisi('llms.txt', `# nauciturski\n\n> ${OPIS}\n\nPredaje Atanasija, koja je turski naučila živeći u Istanbulu. Objašnjenja su na srpskom (latinica), bez teških gramatičkih izraza. Besplatne lekcije: ${besplatno.map(l => `${l.br} ${l.naslov}`).join(', ')}.\n\n## Strane\n\n- [Početna](${U}/): o kursu, predavačici i česta pitanja\n- [Plan i program](${U}/kurs-turskog): svih 10 modula i 45 lekcija\n\n## Osnovni nivo: 45 lekcija u 10 modula (srednji, napredni i turski kroz serije su u pripremi)\n\n${moduli.map(m => `- Modul ${m.br}, ${m.ime} (${m.lekcije.length} videa): na kraju ${m.umes}. Lekcije: ${m.lekcije.map(l => l[1]).join('; ')}.`).join('\n')}\n\n## Česta pitanja\n\n${pitanja.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Kontakt\n\n- Instagram: ${site.instagram}\n- TikTok: ${site.tiktok}\n`);
 pisi('_headers', `/*
 ${site.objavljen ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -50,6 +50,9 @@ ${site.objavljen ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-O
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/covers/*
+  Cache-Control: public, max-age=604800
+
+/assets/saz.mp3
   Cache-Control: public, max-age=604800
 
 /assets/video/*
