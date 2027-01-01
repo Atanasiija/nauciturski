@@ -15,7 +15,20 @@ const kuca = (x, y, w, h, boja, krov) => {
     p += `<rect x="${x + 16 + i * (w / 2 - 8)}" y="${y + 24 + j * 74}" width="${w / 2 - 24}" height="42" rx="4" fill="${(i + j) % 3 ? M : S}" ${o(4)}/>`;
   return `<path d="M${x - 8} ${y}L${x + w / 2} ${y - 46}L${x + w + 8} ${y}Z" fill="${krov}" ${o()}/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${boja}" ${o()}/>${p}`;
 };
-const galata = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-62 0V-250H62V0Z" fill="${M}" ${o()}/><path d="M-74 -250H74V-286H-74Z" fill="${S}" ${o()}/><path d="M-58 -286V-340H58V-286Z" fill="${M}" ${o()}/><path d="M-76 -340L0 -470L76 -340Z" fill="${N}" ${o()}/><path d="M0 -470V-500" ${o()}/><path d="M-30 -60v-38a15 15 0 0 1 30 0v38ZM10 -150v-38a15 15 0 0 1 30 0v38ZM-36 -300v-18M-12 -300v-18M12 -300v-18M36 -300v-18" fill="${C}" ${o(5)}/></g>`;
+// Galata kula po fotografijama: kamen, venac, arkade, terasa sa ogradom, olovni krov i zlatni vrh.
+const galata = (x, y, s = 1) => {
+  const K = '#EBD3AE', T = '#CFA97C', V = '#F6E6CB', P = '#3E6E8E', w = o(5);
+  const luk = (x, y, w, h) => `M${x - w} ${y}v${-h}a${w} ${w} 0 0 1 ${2 * w} 0v${h}Z`;
+  const prsten = (y, r, h) => `<path d="M${-r} ${y}Q0 ${y + 14} ${r} ${y}v${-h}Q0 ${y - h + 14} ${-r} ${y - h}Z" fill="${V}" ${w}/>`;
+  const kamen = [[-54, -30], [-20, -18], [14, -38], [-38, -62], [-4, -76], [-56, -96], [20, -104], [-28, -122], [-52, -150], [2, -142], [-10, -172], [-56, -196], [16, -66], [-22, -226], [8, -250], [-50, -240]].map(([a, b]) => `M${a} ${b}h13`).join('');
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-76 0L-68 -272H68L76 0Z" fill="${K}"/><path d="M34 0L30 -272H68L76 0Z" fill="${T}"/><path d="${kamen}" fill="none" stroke="#B98F63" stroke-width="5" stroke-linecap="round"/><path d="M-76 0L-68 -272H68L76 0Z" fill="none" ${w}/>
+<path d="${luk(-34, -176, 10, 18)}${luk(36, -176, 9, 18)}${luk(-40, -226, 6, 9)}${luk(0, -222, 6, 9)}${luk(42, -226, 5, 9)}" fill="${P}" stroke="#A8573F" stroke-width="5"/><path d="M-5 -112h10v-20h-10ZM-44 -52h9v-18h-9Z" fill="${D}"/>
+<path d="M-67 -278V-350H67V-278Q0 -264 -67 -278Z" fill="${K}"/><path d="M34 -272V-350H67V-278Z" fill="${T}"/><path d="M-67 -278V-350H67V-278" fill="none" ${w}/><path d="${luk(-54, -284, 7, 32)}${luk(-29, -280, 11, 33)}${luk(0, -278, 12, 34)}${luk(29, -280, 11, 33)}${luk(54, -284, 7, 32)}" fill="#7A4A35" ${o(4)}/><path d="${luk(-29, -281, 6, 9)}${luk(0, -279, 7, 9)}${luk(29, -281, 6, 9)}" fill="#8FC4E8"/>
+${prsten(-270, 77, 13)}<path d="M-56 -358V-396H56V-358Z" fill="${K}" ${w}/><path d="${luk(-36, -360, 6, 16)}${luk(-12, -358, 6, 16)}${luk(12, -358, 6, 16)}${luk(36, -360, 6, 16)}" fill="${D}"/>
+${prsten(-350, 75, 11)}<path d="M-73 -376Q0 -362 73 -376M-73 -362V-376M-49 -358V-372M-25 -355V-369M0 -354V-368M25 -355V-369M49 -358V-372M73 -362V-376" fill="none" ${o(3.5)}/>
+<path d="M-54 -400L0 -482L54 -400Q0 -388 -54 -400Z" fill="#8FA6B5" ${w}/><path d="M0 -478L22 -396Q40 -397 52 -401Z" fill="#6B8496"/><path d="M0 -474L-28 -398M0 -474V-395" fill="none" stroke="#5B7485" stroke-width="3"/>${prsten(-394, 62, 8)}
+<path d="M0 -480V-514" stroke="${D}" stroke-width="11" stroke-linecap="round"/><path d="M0 -482V-513" stroke="${S}" stroke-width="5" stroke-linecap="round"/><circle cy="-490" r="7" fill="${S}" ${o(3.5)}/></g>`;
+};
 const dzamija = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${f}"><path d="M-190 0V-90H-150C-150 -130 -110 -150 -90 -150C-80 -220 -30 -245 0 -250C30 -245 80 -220 90 -150C110 -150 150 -130 150 -90H190V0Z"/><path d="M-3 -250V-285H3V-250Z"/><path d="M-226 0V-270L-217 -320L-208 -270V0ZM208 0V-270L217 -320L226 -270V0ZM-166 -80V-230L-159 -270L-152 -230V-80ZM152 -80V-230L159 -270L166 -230V-80Z"/></g>`;
 const galeb = (x, y, s, k) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="galeb g${k}" d="M-34 -6Q-18 -24 0 0Q18 -24 34 -6" fill="none" ${o(6)}/></g>`;
 export const avion = (s = 1) => `<g transform="scale(${s})"><path d="M-6 -4L-26 -46H-12L16 -5ZM-6 4L-26 46H-12L16 5Z" fill="${R}" ${o(3)}/><path d="M-34 -3L-44 -18H-36L-24 -3ZM-34 3L-44 18H-36L-24 3Z" fill="${S}" ${o(3)}/><path d="M-38 -5C-10 -9 20 -9 32 -6C42 -3 42 3 32 6C20 9 -10 9 -38 5C-42 3 -42 -3 -38 -5Z" fill="${M}" ${o(3)}/><path d="M27 -4.5Q31 0 27 4.5" fill="none" ${o(3)}/></g>`;
@@ -74,9 +87,9 @@ export const mapa = `<svg class="mapa" viewBox="0 0 1600 1000" preserveAspectRat
 <path id="trag" d="${ruta}" fill="none" stroke="${R}" stroke-width="6" stroke-linecap="round"/>
 ${grad('bg', 'Beograd', -30, 7, 'end')}${grad('nis', 'Niš', -12, 6, 'end')}${grad('sof', 'Sofija', -4, 26, 'middle')}${grad('plo', 'Plovdiv', -6, 26, 'middle')}${grad('edi', 'Jedrene', 0, 28, 'middle')}
 ${sl(545, 235, 'komšija', 'komşu', komsija, .05)}${sl(662, 385, 'čarapa', 'çorap', carapa, .21)}${sl(802, 440, 'jastuk', 'yastık', jastuk, .38)}${sl(934, 470, 'sat', 'saat', sat, .55)}${sl(1072, 562, 'kašika', 'kaşık', kasika, .71)}
-<g class="istanbul" data-at=".93"><g class="iskoci"><g transform="translate(1214 798) scale(.17)">${dzamija(0, 0, 1, N)}</g>${galata(1246, 796, .135)}<g transform="translate(1196 832) scale(.15)">${trajekt}</g></g></g>
+<g class="istanbul" data-at=".93"><g class="iskoci"><g transform="translate(1208 798) scale(.17)">${dzamija(0, 0, 1, N)}</g>${galata(1247, 798, .19)}<g transform="translate(1196 832) scale(.15)">${trajekt}</g></g></g>
 <circle cx="${c.ist[0]}" cy="${c.ist[1]}" r="6" fill="${S}" ${o(3)}/>
-<g class="stanica" data-at=".96" transform="translate(1262 708)"><g class="iskoci"><path d="M-58 -24H58V12H8L0 24L-8 12H-58Z" transform="translate(3 3)" fill="${D}"/><path d="M-58 -24H58V12H8L0 24L-8 12H-58Z" fill="${S}" ${o(2.5)}/><text y="1" text-anchor="middle" class="stigli" lang="tr">Hoş geldin!</text></g></g>
+<g class="stanica" data-at=".96" transform="translate(1262 674)"><g class="iskoci"><path d="M-58 -24H58V12H8L0 24L-8 12H-58Z" transform="translate(3 3)" fill="${D}"/><path d="M-58 -24H58V12H8L0 24L-8 12H-58Z" fill="${S}" ${o(2.5)}/><text y="1" text-anchor="middle" class="stigli" lang="tr">Hoş geldin!</text></g></g>
 <g id="senka" opacity=".28"><path d="M-38 0H34M-16 -40L10 0L-16 40" stroke="${D}" stroke-width="12" fill="${D}" stroke-linejoin="round"/></g><g id="avion">${avion(1)}</g>
 ${oblacic(560, 90, 1.1, "")}${oblacic(60, 215, .9, "o2")}${oblacic(1180, 380, 1, "o2")}${oblacic(1420, 640, 1.2, "")}${oblacic(380, 720, 1, "")}
 </g></svg>`;
