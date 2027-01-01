@@ -28,3 +28,7 @@ npm run deploy   # objava na Cloudflare
 ```
 
 Obris mape je iz Natural Earth (javno vlasništvo).
+
+## Objava
+
+Svaka izmena u grani `main` ide sama na Cloudflare (Worker `nauciturski`, grana `main`). Da bi to radilo, aplikacija „Cloudflare Workers and Pages“ na GitHubu mora da ima pristup ovom repozitorijumu.
