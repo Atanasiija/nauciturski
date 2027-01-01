@@ -2,6 +2,8 @@ import { site, besplatno, utisci, pitanja, kursevi, album } from './data.mjs';
 import { put, klip, pitanjaHtml, kupiLink, kupiTekst, logo } from './layout.mjs';
 import { readFileSync } from 'node:fs';
 import { hero, mapa, poklon, pecat, koverta } from './scene.mjs';
+// email_off: da Cloudflare ne menja adresu u kodu strane
+const mejlLink = `<p class="mejl">ili na mejl<br><!--email_off--><a href="mailto:${site.mejl}">${site.mejl}</a><!--/email_off--></p>`;
 const skica = readFileSync(new URL('./skica.svg', import.meta.url), 'utf8');
 
 // problem, klip, opis klipa, turski odgovor, prevod
@@ -118,24 +120,25 @@ export const home = `
   <div class="let-lepljivo">${mapa}<p class="sr">Komšija, čarapa, jastuk, sat i kašika su turske reči koje već govoriš: komşu, çorap, yastık, saat i kaşık.</p></div>
 </section>
 
-${site.newsletter ? `<section class="pisma crvena" id="pisma">
-  <div><h2>Turski, pravo u tvoje sanduče</h2>
-  <p class="krupno">Prijavi se, pa ti pišem turske izraze kojih nema u udžbeniku i priče iz Istanbula. I prvo ti javljam kad kurs krene.</p>
-  <form class="pisma-polje" data-forma="${site.newsletter}"><label for="pisma-mejl">Tvoj mejl</label>
-    <div class="red"><input id="pisma-mejl" type="email" name="email_address" autocomplete="email" placeholder="ime@gmail.com" required><button class="dugme" type="submit">Piši mi</button></div>
-    <p class="sitno" role="status">Mejl koristim samo za ova pisma. Odjaviš se jednim klikom.</p></form></div>
+<section class="pisma crvena" id="zajednica">
+  <div><h2>Želiš da budeš deo naše zajednice?</h2>
+  <p class="krupno">Pridruži se potpuno besplatno. Šaljem ti turski koji se stvarno priča i sve novosti, da ništa ne propustiš.</p>
+  ${site.newsletter ? `<form class="pisma-polje" data-forma="${site.newsletter}"><label for="pisma-mejl">Tvoj mejl</label>
+    <div class="red"><input id="pisma-mejl" type="email" name="email_address" autocomplete="email" placeholder="ime@gmail.com" required><button class="dugme" type="submit">Pridruži se</button></div>
+    <p class="sitno" role="status">Mejl koristim samo za ova pisma. Odjaviš se jednim klikom.</p></form>` : `<!--email_off--><a class="dugme" href="mailto:${site.mejl}?subject=${encodeURIComponent('Želim u zajednicu')}&amp;body=${encodeURIComponent('Merhaba Atanasija! Želim da budem deo nauciturski zajednice i da mi šalješ novosti na ovaj mejl.')}">Pridruži se besplatno</a><!--/email_off-->
+  <p class="sitno">Otvoriće ti se već napisan mejl. Samo ga pošalji i tu si.</p>`}</div>
   ${koverta}
 </section>
 
-` : ''}<section class="pitaj krem" id="pitaj">
+<section class="pitaj krem" id="pitaj">
   ${site.forma ? `<form class="pitaj-polje" data-kljuc="${site.forma}"><h2><label for="pitanje">Pitaj me šta god te zanima</label></h2>
     <textarea id="pitanje" name="message" rows="4" maxlength="1000" placeholder="Atanasija, zanima me…" required></textarea>
     <label class="polje">Tvoj mejl, da mogu da ti odgovorim<input type="email" name="email" autocomplete="email" required></label>
     <input class="sr" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true">
     <button class="dugme tamno" type="submit">Pošalji pitanje</button>
-    <p class="sitno" role="status"></p></form>` : `<div class="pitaj-polje"><h2>Pitaj me šta god te zanima</h2>
+    <p class="sitno" role="status"></p>${mejlLink}</form>` : `<div class="pitaj-polje"><h2>Pitaj me šta god te zanima</h2>
     <p class="krupno">Zanima te kako kurs izgleda, odakle da kreneš ili šta znači ona reč iz serije? Piši mi, odgovaram ja lično.</p>
-    <a class="dugme tamno" href="${site.poruka}" rel="noopener">Piši mi na Instagramu</a></div>`}
+    <a class="dugme tamno" href="${site.poruka}" rel="noopener">Piši mi na Instagramu</a>${mejlLink}</div>`}
   <div class="mreze"><h2>Turski učimo i ovde</h2>
     <a class="mreza ig" href="${site.instagram}" rel="me noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="10"/><circle cx="24" cy="24" r="8"/><path d="M34 14h.01"/></svg><span><b>Instagram</b>fraze koje Istanbul stvarno koristi</span>${strelica}</a>
     <a class="mreza tt" href="${site.tiktok}" rel="me noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 7v24a8 8 0 1 1-8-8M26 7q1 9 11 10"/></svg><span><b>TikTok</b>kratki videi uz koje učiš usput</span>${strelica}</a></div>
