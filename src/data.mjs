@@ -8,6 +8,7 @@ export const site = {
   kupi: '',        // link ka plaćanju. Dok je prazno, dugme vodi na Instagram.
   poruka: 'https://ig.me/m/nauciturski', // otvara poruke na Instagramu
   forma: '',       // ključ sa web3forms.com. Kad ga upišeš, pitanja sa sajta stižu pravo na tvoj mejl.
+  newsletter: process.env.NEWSLETTER || '', // broj forme sa kit.com. Dok je prazno, odeljak za prijavu na pisma se ne vidi na sajtu.
   objavljen: false, // true tek na dan objave: do tada Google i AI ne prikazuju sajt
   azurirano: '2027-01-01',
 };

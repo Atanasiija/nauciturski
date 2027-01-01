@@ -1,7 +1,7 @@
 import { site, besplatno, utisci, pitanja, kursevi, album } from './data.mjs';
 import { put, klip, pitanjaHtml, kupiLink, kupiTekst, logo } from './layout.mjs';
 import { readFileSync } from 'node:fs';
-import { hero, mapa, poklon, pecat } from './scene.mjs';
+import { hero, mapa, poklon, pecat, koverta } from './scene.mjs';
 const skica = readFileSync(new URL('./skica.svg', import.meta.url), 'utf8');
 
 // problem, klip, opis klipa, turski odgovor, prevod
@@ -118,7 +118,16 @@ export const home = `
   <div class="let-lepljivo">${mapa}<p class="sr">Komšija, čarapa, jastuk, sat i kašika su turske reči koje već govoriš: komşu, çorap, yastık, saat i kaşık.</p></div>
 </section>
 
-<section class="pitaj krem" id="pitaj">
+${site.newsletter ? `<section class="pisma crvena" id="pisma">
+  <div><h2>Turski, pravo u tvoje sanduče</h2>
+  <p class="krupno">Prijavi se, pa ti pišem turske izraze kojih nema u udžbeniku i priče iz Istanbula. I prvo ti javljam kad kurs krene.</p>
+  <form class="pisma-polje" data-forma="${site.newsletter}"><label for="pisma-mejl">Tvoj mejl</label>
+    <div class="red"><input id="pisma-mejl" type="email" name="email_address" autocomplete="email" placeholder="ime@gmail.com" required><button class="dugme" type="submit">Piši mi</button></div>
+    <p class="sitno" role="status">Mejl koristim samo za ova pisma. Odjaviš se jednim klikom.</p></form></div>
+  ${koverta}
+</section>
+
+` : ''}<section class="pitaj krem" id="pitaj">
   ${site.forma ? `<form class="pitaj-polje" data-kljuc="${site.forma}"><h2><label for="pitanje">Pitaj me šta god te zanima</label></h2>
     <textarea id="pitanje" name="message" rows="4" maxlength="1000" placeholder="Atanasija, zanima me…" required></textarea>
     <label class="polje">Tvoj mejl, da mogu da ti odgovorim<input type="email" name="email" autocomplete="email" required></label>

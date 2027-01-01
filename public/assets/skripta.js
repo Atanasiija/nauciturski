@@ -143,6 +143,21 @@
   };
   na('scroll', prati, { passive: true }); prati();
 
+  // ---- prijava na pisma (kit.com) ----
+  const nf = $('form.pisma-polje');
+  if (nf) nf.addEventListener('submit', async e => {
+    e.preventDefault();
+    const s = $('[role=status]', nf), b = $('button', nf);
+    b.disabled = true; s.textContent = 'Šaljem…';
+    try {
+      const r = await fetch(`https://app.kit.com/forms/${nf.dataset.forma}/subscriptions`, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(nf) }), j = await r.json();
+      if (j.status === 'quarantined' && j.url) return location.assign(j.url); // Kit traži potvrdu da nije robot
+      if (!r.ok || j.status !== 'success') throw 0;
+      nf.reset(); nf.closest('.pisma').classList.add('poslato'); s.textContent = 'Još samo jedan korak: otvori mejl koji ti je stigao i potvrdi prijavu.';
+    } catch { s.textContent = 'Nešto je zapelo. Pokušaj ponovo ili mi piši na Instagramu.'; }
+    b.disabled = false;
+  });
+
   // ---- pitanje: šalje se sa sajta pravo na mejl ----
   const pf = $('form.pitaj-polje');
   if (pf) pf.addEventListener('submit', async e => {

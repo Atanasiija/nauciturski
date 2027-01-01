@@ -99,3 +99,9 @@ export const poklon = `<svg class="poklon-svg" viewBox="0 0 320 330" aria-hidden
 
 const rozeta = () => { let p = []; for (let i = 0; i < 24; i++) { const r = i % 2 ? 40 : 52, a = i * Math.PI / 12; p.push((60 + r * Math.cos(a)).toFixed(1) + ',' + (60 + r * Math.sin(a)).toFixed(1)); } return p.join(' '); };
 export const pecat = `<svg viewBox="0 0 120 170" class="pecat" aria-hidden="true"><path d="M36 92L24 162L50 146L62 166L66 96ZM84 92L96 162L72 146L58 166L54 96Z" fill="${N}" ${o(4)}/><polygon points="${rozeta()}" fill="${S}" ${o(4)}/><circle cx="60" cy="60" r="29" fill="${R}" ${o(4)}/><path d="M46 61l10 11l19 -22" fill="none" stroke="${M}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+// Koverta iz koje viri pismo. Kad se neko prijavi, pismo uđe i koverta se zatvori.
+export const koverta = `<svg class="koverta" viewBox="0 0 480 440" aria-hidden="true"><path class="k-otvor" d="M30 190L240 30L450 190Z" fill="${N}" ${o(7)}/><path d="M30 190H450V400H30Z" fill="${N}" ${o(7)}/>
+<g class="k-pismo"><path d="M76 70H404V360H76Z" fill="${M}" ${o(7)}/><text x="106" y="142" class="k-naslov" fill="${R}">Merhaba!</text><path d="M108 178H300M108 208H264" fill="none" stroke="${D}" stroke-width="7" stroke-linecap="round"/><g transform="translate(352 126) scale(.5)">${caj}</g></g>
+<path d="M30 190L240 330L450 190V400H30Z" fill="${L}" ${o(7)}/><path d="M30 400L196 300M450 400L284 300" fill="none" ${o(7)}/>
+<path class="k-klapna" d="M30 190L240 340L450 190Z" fill="${L}" ${o(7)}/><g class="k-pecat"><circle cx="240" cy="318" r="40" fill="${R}" ${o(7)}/><path d="M252 300a20 20 0 1 0 0 36a15 15 0 1 1 0 -36Z" fill="${M}"/></g></svg>`;
