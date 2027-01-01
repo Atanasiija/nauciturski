@@ -14,7 +14,7 @@
   const naEkranu = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: u }) => {
     v._u = u;
     if (!u) return v.pause();
-    if (v.dataset.klip === 'aktivan' ? !v.closest('li') || v.closest('li.on') : !mis && !v.closest('.lekcija')) pusti(v); // na telefonu lekcija uvek pokazuje naslovnu sliku
+    if (v.dataset.klip === 'aktivan' ? !v.closest('li') || v.closest('li.on') : !mis) pusti(v);
   }), { threshold: .45 });
   $$('.klip').forEach(v => naEkranu.observe(v));
   if (mis) $$('[data-hover]').forEach(k => {

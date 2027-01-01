@@ -52,7 +52,7 @@ ${site.objavljen ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-O
 /assets/covers/*
   Cache-Control: public, max-age=604800
 
-/assets/muzika.mp3
+/assets/orijentalna.mp3
   Cache-Control: public, max-age=604800
 
 /assets/video/*

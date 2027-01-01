@@ -68,7 +68,7 @@ ${intro ? `<div class="intro" aria-hidden="true"><i class="krilo levo"></i><i cl
   <a class="dugme malo" href="${koren || put.dom}#clan">Postani član</a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="meni" aria-label="Meni"><i></i><i></i></button>
 </header>
-<button class="krug muzika" type="button" aria-pressed="false" aria-label="Muzika" data-pesma="${koren}assets/muzika.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nota" d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path class="precrtaj" d="M3 3l18 18"/></svg></button>
+<button class="krug muzika" type="button" aria-pressed="false" aria-label="Muzika" data-pesma="${koren}assets/orijentalna.mp3"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nota" d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/><path class="precrtaj" d="M3 3l18 18"/></svg></button>
 <a class="krug gore" href="#vrh" aria-label="Nazad na vrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7l7 7"/></svg></a>
 <main id="sadrzaj">
 ${telo}
@@ -76,7 +76,7 @@ ${telo}
 <footer class="dno">
   <div class="kraj"><p class="wm">nauciturski<i></i></p><p class="pozdrav" lang="tr">Görüşürüz!</p><a href="${koren || put.dom}#besplatno">sledeće: tvoja prva lekcija</a></div>
   <div class="dno-red"><a href="${site.instagram}" rel="me noopener" aria-label="Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="9"/><circle cx="24" cy="24" r="7.5"/><path d="M33 15h.01"/></svg></a><a href="${site.tiktok}" rel="me noopener" aria-label="TikTok"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 8v23a7.5 7.5 0 1 1-7.5-7.5M26 8q1 8.5 10.5 9.5"/></svg></a><!--email_off--><a href="mailto:${site.mejl}" aria-label="Mejl"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="12" width="34" height="25" rx="5"/><path d="M9 16l15 12l15 -12"/></svg></a><!--/email_off--></div>
-  <p class="autor">Muzika: „Bossa Antigua“, <a href="https://incompetech.com" rel="noopener">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>, skraćeno</p>
+  <p class="autor">Muzika: „Desert City“, <a href="https://incompetech.com" rel="noopener">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a></p>
 </footer>
 <script src="${koren}assets/skripta.js" defer></script>
 </body>

@@ -45,8 +45,8 @@ export const home = `
 <section class="besplatno krem" id="besplatno">
   <div class="naslov-red"><h2>Prve tri lekcije su moj poklon</h2><p>Bez prijave i bez kartice. Pusti ih redom i na kraju treće već čitaš turski naglas.</p></div>
   <div class="lekcije">${besplatno.map((l, i) => `
-    <article class="lekcija" data-hover>
-      <div class="ekran">${klip(l.klip, 'Animacija iz lekcije ' + l.naslov)}<img class="cover" src="assets/covers/${l.br}-big.webp" alt="Lekcija ${l.br}: ${l.naslov}" width="1280" height="720" loading="lazy">
+    <article class="lekcija">
+      <div class="ekran"><img class="cover" src="assets/covers/${l.br}-big.webp" alt="Lekcija ${l.br}: ${l.naslov}" width="1280" height="720" loading="lazy">
       ${l.video ? `<button class="pusti" type="button" data-video="${l.video}" aria-label="Pusti lekciju ${l.naslov}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8l-13 8z"/></svg></button>` : '<span class="uskoro">Uskoro</span>'}</div>
       <div class="l-tekst"><p class="l-br">${i + 1}. poklon lekcija</p><h3>${l.naslov}</h3><p>${l.opis}</p></div>
     </article>`).join('')}

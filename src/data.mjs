@@ -32,9 +32,9 @@ export const album = [
 
 // Besplatne lekcije. Kad snimci budu gotovi, upiši adresu videa u `video` i dugme samo proradi.
 export const besplatno = [
-  { br: '0.1', naslov: 'Šta te čeka u kursu', opis: 'Kako kurs izgleda i kako da učiš po 15 minuta dnevno.', klip: 'caj', video: '' },
-  { br: '0.2', naslov: 'Već znaš turski', opis: 'Trideset turskih reči koje već koristiš, a da to ne znaš.', klip: 'komsija', video: '' },
-  { br: '1.1', naslov: 'Slova koja već znaš', opis: 'Prava lekcija. Na kraju čitaš turski naglas.', klip: 'lift', video: '' },
+  { br: '0.1', naslov: 'Šta te čeka u kursu', opis: 'Kako kurs izgleda i kako da učiš po 15 minuta dnevno.', video: '' },
+  { br: '0.2', naslov: 'Već znaš turski', opis: 'Trideset turskih reči koje već koristiš, a da to ne znaš.', video: '' },
+  { br: '1.1', naslov: 'Slova koja već znaš', opis: 'Prava lekcija. Na kraju čitaš turski naglas.', video: '' },
 ];
 
 // Utisci. `primer: true` stavlja pečat PRIMER i drži utisak van podataka za Google.
