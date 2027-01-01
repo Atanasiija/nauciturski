@@ -32,7 +32,7 @@ export const home = `
     <h1><span class="red1">Nauči</span> <span class="red2">turski.</span> <span class="red3">Onaj pravi.</span></h1>
     <p class="uvod"><strong>Online kurs turskog, ceo na srpskom.</strong> Od prve reči do serija bez titla, kroz rečenice koje se stvarno čuju u Istanbulu.</p>
     <div class="dugmad"><a class="dugme" href="#besplatno">Probaj besplatno</a><a class="dugme prazno" href="#clan">Postani član</a></div>
-    <ul class="dobitak"><li><a href="#besplatno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3l-5 3z"/></svg>3 lekcije na poklon</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3l5 3l-1.5-8"/></svg>Sertifikat</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-7 0-5-6 0 0c5-6 7 0 0 0"/></svg>Nagrada iznenađenja</a></li><li><a href="#zajednica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v13H3zM3.5 6.5l8.5 7l8.5 -7"/></svg>Zajednica</a></li></ul>
+    <ul class="dobitak"><li><a href="#besplatno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3l-5 3z"/></svg>3 lekcije na poklon</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3l5 3l-1.5-8"/></svg>Sertifikat</a></li><li><a href="#dobijas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-7 0-5-6 0 0c5-6 7 0 0 0"/></svg>Nagrada iznenađenja</a></li></ul>
   </div>
   <div class="hero-slika">${hero}
     <button class="rec r1" type="button" data-prevod="Ajde!"><span lang="tr">Hadi!</span></button>
@@ -69,7 +69,7 @@ export const home = `
     <p class="krupno">Turski nisam naučila iz udžbenika.<br>Naučila sam ga u Istanbulu.</p>
     <p>Tamo sam živela, išla u letnju školu turskog i vraćala se više puta nego što mogu da izbrojim. Zato ti prenosim ono što se stvarno priča: šta kažeš konobaru, kako se javiš komšinici i šta znači ono što u serijama viču na svake dve minute.</p>
     <div class="diploma">${pecat}<p><b>Napredni sertifikat turskog jezika</b>stečen u školi, dok sam bila u Turskoj</p></div>
-    <p class="naglas">Govorim tečno, a u Turskoj me zbog izgovora često zamene za svoju.</p>
+    <p class="naglas">Kad progovorim turski, ljudi u Turskoj često pomisle da sam baš odatle.</p>
   </div>
   <button type="button" class="spil" aria-haspopup="dialog" aria-label="Otvori album iz letnje škole">${album.slice(0, 3).reverse().map(([f, alt, w, h]) => `<span class="sl"><img src="assets/img/${f}.webp" alt="" width="${w}" height="${h}" loading="lazy"></span>`).join('')}<span class="spil-rec"><b>Moja letnja škola u Istanbulu</b>otvori album</span></button>
 </section>
@@ -148,4 +148,5 @@ export const home = `
   <h2>Česta pitanja</h2>
   ${pitanjaHtml(pitanja)}
 </section>
+<aside class="posta" aria-label="Poziv u zajednicu"><a href="#zajednica"><svg viewBox="0 0 64 52" aria-hidden="true"><path d="M5 10H53V46H5Z" fill="#FFE4E0"/><path d="M5 10L29 31L53 10" fill="none"/><circle cx="53" cy="11" r="9" fill="#E30A17"/></svg><span><b>Imaš poštu!</b>Pridruži se zajednici, besplatno je.</span></a><button type="button" aria-label="Zatvori"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></aside>
 <dialog class="plejer" aria-label="Video lekcija"><form method="dialog"><button aria-label="Zatvori">Zatvori</button></form><video controls playsinline></video></dialog>`;

@@ -1,7 +1,7 @@
 (() => {
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const mirno = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mis = matchMedia('(hover: hover)').matches;
+  const mis = matchMedia('(hover: hover) and (pointer: fine)').matches; // neki telefoni (Samsung) tvrde da imaju miša
 
   let ac, idiNa, tisina = () => {}, drzi = 0, plovi = () => {};
   // sve što zavisi od sadržaja strane; poziva se ponovo kad se strana zameni bez učitavanja
@@ -14,7 +14,7 @@
   const naEkranu = new IntersectionObserver(l => l.forEach(({ target: v, isIntersecting: u }) => {
     v._u = u;
     if (!u) return v.pause();
-    if (v.dataset.klip === 'aktivan' ? !v.closest('li') || v.closest('li.on') : !mis) pusti(v);
+    if (v.dataset.klip === 'aktivan' ? !v.closest('li') || v.closest('li.on') : !mis && !v.closest('.lekcija')) pusti(v); // na telefonu lekcija uvek pokazuje naslovnu sliku
   }), { threshold: .45 });
   $$('.klip').forEach(v => naEkranu.observe(v));
   if (mis) $$('[data-hover]').forEach(k => {
@@ -145,6 +145,18 @@
     sekcije.forEach(([a, s]) => { const r = s.getBoundingClientRect(), on = r.top < innerHeight * .45 && r.bottom > innerHeight * .45; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
   };
   na('scroll', prati, { passive: true }); prati();
+
+  // ---- pozivnica u zajednicu: stigne jednom, posle poklon lekcija ----
+  const po = $('.posta');
+  if (po) {
+    const z = $('#zajednica'), bilo = v => { try { if (v) localStorage.posta = v; return localStorage.posta; } catch { } };
+    const zatvori = () => { po.classList.remove('stigla'); bilo('da'); ac2.disconnect(); };
+    const ac2 = new IntersectionObserver(l => l.forEach(({ target: t, isIntersecting: u, boundingClientRect: k }) => {
+      if (t === z) { if (u) zatvori(); } else if (u && !bilo()) po.classList.add('stigla');
+    }), { threshold: .2 });
+    if (!bilo()) { ac2.observe(z); ac2.observe($('#dobijas')); }
+    $('button', po).addEventListener('click', zatvori); $('a', po).addEventListener('click', zatvori);
+  }
 
   // ---- prijava na pisma (kit.com) ----
   const nf = $('form.pisma-polje');
