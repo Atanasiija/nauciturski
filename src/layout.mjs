@@ -14,8 +14,8 @@ export const logo = (cls = '') => `<span class="logo ${cls}">nauči<b>turski</b>
 export const klip = (ime, alt, mod = 'hover') =>
   `<video class="klip" data-klip="${mod}" muted loop playsinline preload="none" poster="assets/img/${ime}.webp" src="assets/video/${ime}.mp4" width="800" height="450" aria-label="${esc(alt)}"></video>`;
 
-export const pitanjaHtml = lista => `<div class="pitanja">${lista.map(([q, a]) =>
-  `<details name="faq"><summary><h3>${q}</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><p>${a}</p></details>`).join('')}</div>`;
+export const pitanjaHtml = lista => `<div class="pitanja">${lista.map(([q, a]) => [q, ...a.split(/(?<=[.!]) (.*)/s)]).map(([q, kratko, ostalo]) =>
+  `<details name="faq"><summary><h3>${q}</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><div class="odgovor"><p class="kratko">${kratko}</p><p>${ostalo}</p></div></details>`).join('')}</div>`;
 
 const kucica = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7l8 7v9h-5v-6H9v6H4z"/></svg>';
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
