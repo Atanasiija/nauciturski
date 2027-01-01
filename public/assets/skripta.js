@@ -245,7 +245,7 @@
   const mz = $('.muzika');
   if (mz) {
     const pamti = v => { try { if (v === undefined) return localStorage.muzika; localStorage.muzika = v; } catch { } };
-    const z = new Audio(); z.loop = true; z.preload = 'none'; z.src = mz.dataset.saz;
+    const z = new Audio(); z.loop = true; z.preload = 'none'; z.src = mz.dataset.pesma;
     const pokazi = () => { mz.setAttribute('aria-pressed', !z.paused); mz.setAttribute('aria-label', z.paused ? 'Pusti muziku' : 'Ugasi muziku'); };
     z.addEventListener('play', pokazi); z.addEventListener('pause', pokazi);
     const prvi = e => { if (mz.contains(e.target)) return skini(); z.play().then(skini).catch(() => {}); };
