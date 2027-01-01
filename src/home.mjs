@@ -109,7 +109,7 @@ export const home = `
   <div class="razglednice">${utisci.map((u, i) => `
     <button class="razglednica k${i}" type="button" aria-pressed="false">
       <span class="okret">
-        <span class="lice"><img src="assets/img/${u.slika}.webp" alt="${u.alt}" width="960" height="540" loading="lazy"><em>${u.pozdrav}</em></span>
+        <span class="lice"><img src="assets/img/${u.slika}.webp" alt="${u.alt}" width="960" height="540" loading="lazy"><em>${u.pozdrav}</em>${u.primer ? '<span class="oznaka">primer</span>' : ''}</span>
         <span class="naledje"><span class="tekst">${u.tekst}</span><span class="adresa"><span class="marka"><img src="assets/img/${u.slika}.webp" alt="" width="96" height="54" loading="lazy"></span>${u.primer ? '<span class="zig">primer</span>' : ''}<span class="ime">${u.ime}</span></span></span>
       </span>
     </button>`).join('')}

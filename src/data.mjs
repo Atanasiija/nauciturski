@@ -10,7 +10,7 @@ export const site = {
   poruka: 'https://ig.me/m/nauciturski', // otvara poruke na Instagramu
   forma: '',       // ključ sa web3forms.com. Kad ga upišeš, pitanja sa sajta stižu pravo na tvoj mejl.
   newsletter: '10428281', // broj forme sa kit.com. Dok je prazno, dugme u odeljku za zajednicu otvara gotov mejl za prijavu.
-  objavljen: false, // true tek na dan objave: do tada Google i AI ne prikazuju sajt
+  objavljen: true, // false sakriva sajt od Google-a i AI pretrage
   azurirano: '2027-01-01',
 };
 
@@ -40,9 +40,9 @@ export const besplatno = [
 // Utisci. `primer: true` stavlja pečat PRIMER i drži utisak van podataka za Google.
 // Kad stignu pravi, zameni tekst i ime i obriši `primer`.
 export const utisci = [
-  { slika: 'vapur', alt: 'Trajekt na Bosforu', pozdrav: 'Selam iz Istanbula', tekst: 'Naručila sam čaj na turskom i konobar mi je odgovorio na turskom. Nisam prešla na engleski!', ime: 'Ime polaznika, grad', primer: true },
-  { slika: 'balat', alt: 'Šarene kuće u Balatu', pozdrav: 'Pozdrav iz Balata', tekst: 'Prvi put sam uhvatila šalu u seriji pre nego što je stigao titl.', ime: 'Ime polaznika, grad', primer: true },
-  { slika: 'bazar', alt: 'Lampe na Kapali čaršiji', pozdrav: 'Sa Kapali čaršije', tekst: 'Lekcije su kratke, pa jednu pogledam uz jutarnju kafu. Cenkala sam se i uspela!', ime: 'Ime polaznika, grad', primer: true },
+  { slika: 'vapur', alt: 'Trajekt na Bosforu', pozdrav: 'Selam iz Istanbula', tekst: 'Naručila sam čaj na turskom i konobar mi je odgovorio na turskom. Nisam prešla na engleski!', ime: 'Tvoje ime, tvoj grad', primer: true },
+  { slika: 'balat', alt: 'Šarene kuće u Balatu', pozdrav: 'Pozdrav iz Balata', tekst: 'Prvi put sam uhvatila šalu u seriji pre nego što je stigao titl.', ime: 'Tvoje ime, tvoj grad', primer: true },
+  { slika: 'bazar', alt: 'Lampe na Kapali čaršiji', pozdrav: 'Sa Kapali čaršije', tekst: 'Lekcije su kratke, pa jednu pogledam uz jutarnju kafu. Cenkala sam se i uspela!', ime: 'Tvoje ime, tvoj grad', primer: true },
 ];
 
 export const pitanja = [
