@@ -78,13 +78,12 @@ export const home = `
 <section class="clan crvena" id="clan">
   <h2>Izaberi nivo i postani član</h2>
   <ul class="nivoi">${kursevi.map(k => `<li${k.spreman ? ' class="tu"' : ''}><b>${k.ime}</b><span>${k.opis}</span><em>${k.spreman ? 'Izabrano' : 'Stiže kasnije'}</em></li>`).join('')}</ul>
-  <article class="paket">
-    <div class="paket-slika">${klip('avion', 'Avion leti od kuće do mosta u Istanbulu', 'aktivan')}</div>
-    <div class="paket-tekst"><h3>Osnovni nivo</h3><p>Od prvog slova do prvog pravog razgovora na turskom.</p>
+  <div class="karta"><div class="karta-levo">
+      <p class="relacija"><span><b>BEG</b>Beograd</span><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30Q60 -12 116 30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg><span><b>IST</b>Istanbul</span></p>
+      <h3>Osnovni nivo turskog</h3><p class="u-karti">U karti je sve ovo:</p>
       <ul class="stavke"><li>45 kratkih video lekcija</li><li>Pitanja posle svake lekcije</li><li>Test posle svakog modula</li><li>Priručnik u PDF-u</li><li>Sertifikat sa tvojim imenom</li><li>Nagrada iznenađenja na kraju</li></ul>
-      <a class="veza" href="${put.kurs}">Pogledaj sve lekcije ${strelica}</a></div>
-    <div class="paket-kraj">${site.cena ? `<p><b class="iznos">${site.cena}</b>Plaćaš jednom, bez mesečne pretplate.</p>` : '<p><b>Budi među prvima</b>Čim kurs krene, prvo javljam na Instagramu. Plaćaš jednom, bez mesečne pretplate.</p>'}<a class="dugme" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a></div>
-  </article>
+      <a class="veza" href="${put.kurs}">Pogledaj sve lekcije ${strelica}</a>
+    </div><div class="karta-desno">${site.cena ? `<p><b class="iznos">${site.cena}</b>Plaćaš jednom, bez mesečne pretplate.</p>` : '<p><b>Budi među prvima</b>Čim kurs krene, prvo javljam na Instagramu. Plaćaš jednom, bez mesečne pretplate.</p>'}<a class="dugme tamno" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a><svg class="barkod" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h3v40h-3zM7 0h3v40h-3zM14 0h2v40h-2zM19 0h2v40h-2zM25 0h2v40h-2zM29 0h2v40h-2zM34 0h5v40h-5zM41 0h5v40h-5zM50 0h2v40h-2zM56 0h2v40h-2zM60 0h2v40h-2zM65 0h3v40h-3zM70 0h5v40h-5zM77 0h2v40h-2zM81 0h5v40h-5zM88 0h2v40h-2zM92 0h2v40h-2zM96 0h2v40h-2zM100 0h2v40h-2zM105 0h3v40h-3zM110 0h2v40h-2zM114 0h2v40h-2zM119 0h3v40h-3zM124 0h3v40h-3zM130 0h2v40h-2zM134 0h3v40h-3zM139 0h3v40h-3zM145 0h2v40h-2zM151 0h3v40h-3zM156 0h3v40h-3zM162 0h3v40h-3zM168 0h3v40h-3zM173 0h5v40h-5zM181 0h2v40h-2zM185 0h3v40h-3zM190 0h3v40h-3z"/></svg></div></div>
 </section>
 
 <section class="mamci roze" id="zvuci-poznato">
