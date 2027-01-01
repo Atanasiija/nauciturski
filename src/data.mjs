@@ -1,0 +1,61 @@
+// Sve što se često menja je na vrhu ovog fajla.
+export const site = {
+  url: 'https://nauciturski.com',
+  ime: 'nauciturski',
+  instagram: 'https://www.instagram.com/nauciturski/',
+  tiktok: 'https://www.tiktok.com/@nauciturski',
+  cena: '',        // npr. '15 €'. Dok je prazno, na karti piše "objavljujem uskoro".
+  kupi: '',        // link ka plaćanju. Dok je prazno, dugme vodi na Instagram.
+  azurirano: '2027-01-01',
+};
+
+// Besplatne lekcije. Kad snimci budu gotovi, upiši adresu videa u `video` i dugme samo proradi.
+export const besplatno = [
+  { br: '0.1', naslov: 'Šta te čeka u kursu', opis: 'Kako kurs izgleda i kako da učiš po 15 minuta dnevno.', klip: 'caj', video: '' },
+  { br: '0.2', naslov: 'Već znaš turski', opis: 'Trideset turskih reči koje već koristiš, a da to ne znaš.', klip: 'komsija', video: '' },
+  { br: '1.1', naslov: 'Slova koja već znaš', opis: 'Prava lekcija. Na kraju čitaš turski naglas.', klip: 'lift', video: '' },
+];
+
+// Utisci. `primer: true` stavlja pečat PRIMER i drži utisak van podataka za Google.
+// Kad stignu pravi, zameni tekst i ime i obriši `primer`.
+export const utisci = [
+  { slika: 'vapur', alt: 'Trajekt na Bosforu', pozdrav: 'Selam iz Istanbula', tekst: 'Naručila sam čaj na turskom i konobar mi je odgovorio na turskom. Nisam prešla na engleski!', ime: 'Ime polaznika, grad', primer: true },
+  { slika: 'balat', alt: 'Šarene kuće u Balatu', pozdrav: 'Pozdrav iz Balata', tekst: 'Prvi put sam uhvatila šalu u seriji pre nego što je stigao titl.', ime: 'Ime polaznika, grad', primer: true },
+  { slika: 'bazar', alt: 'Lampe na Kapali čaršiji', pozdrav: 'Sa Kapali čaršije', tekst: 'Lekcije su kratke, pa jednu pogledam uz jutarnju kafu. Cenkala sam se i uspela!', ime: 'Ime polaznika, grad', primer: true },
+];
+
+export const pitanja = [
+  ['Šta je nauciturski?', 'nauciturski je online kurs turskog jezika za početnike, ceo na srpskom. Ima 45 kratkih video lekcija u 10 modula, pitanja posle svake lekcije i testove posle modula. Predaje ga Atanasija, koja je turski naučila živeći u Istanbulu.'],
+  ['Da li mi treba predznanje?', 'Ne treba. Kurs kreće od slova i izgovora i vodi te do razgovora o tome šta radiš, šta si radio ili radila juče i šta planiraš. Ako govoriš srpski, već znaš na desetine turskih reči: čarapa, jastuk, komšija, kašika.'],
+  ['Koliko traje kurs?', 'Kurs ima oko četiri i po sata videa, podeljenih na 45 lekcija od po 4 do 8 minuta. Učiš svojim tempom. Ako pogledaš jednu lekciju dnevno, prelaziš ceo kurs za oko mesec i po dana.'],
+  ['Po čemu se razlikuje od udžbenika i aplikacija?', 'Učiš rečenice koje se danas stvarno čuju u Istanbulu: u kafiću, taksiju, na pijaci i u serijama. Sve je objašnjeno na srpskom, kroz ono što srpski i turski već dele, i bez teških gramatičkih izraza.'],
+  ['Da li je turski težak za nas?', 'Lakši je nego što izgleda. Turski se čita kako se piše, nema muški, ženski i srednji rod, a u srpskom već postoji mnogo reči iz turskog. Najviše vežbe traže nastavci, pa im kurs posvećuje najviše primera.'],
+  ['Da li dobijam sertifikat?', 'Da. Posle završnog testa dobijaš sertifikat nauciturski sa svojim imenom, kao potvrdu da si prešao ili prešla osnovni nivo. To nije državno priznata diploma, već potvrda da si završio ili završila kurs.'],
+  ['Mogu li da probam pre kupovine?', 'Možeš. Prve tri lekcije su besplatne: pregled kursa, „Već znaš turski“ i „Slova koja već znaš“. Ostale 42 lekcije otključavaju se kupovinom kursa.'],
+  ['Govorim hrvatski, bosanski ili crnogorski. Da li je kurs i za mene?', 'Jeste. Objašnjenja su na srpskom, latinicom, pa ih bez problema pratiš i iz Hrvatske, Bosne i Hercegovine i Crne Gore. Turcizmi na koje se kurs oslanja poznati su u celom regionu.'],
+  ['Koliko košta kurs?', 'Cenu objavljujem kad kurs izađe, prvo na Instagramu @nauciturski. Plaćaćeš jednom, bez mesečne pretplate.'],
+];
+
+// boja: 0 crvena, 1 roze, 2 nar, 3 krem (isto kao na coverima)
+export const moduli = [
+  { br: 0, ime: 'Uvod', umes: 'znaš kako da koristiš kurs i vidiš koliko turskog već znaš', lekcije: [
+    ['0.1', 'Šta te čeka u kursu', 'Kako kurs izgleda i kako da učiš'], ['0.2', 'Već znaš turski', 'čarapa, kašika, komšija, bakšiš']] },
+  { br: 1, ime: 'Slova i izgovor', umes: 'pročitaš naglas bilo koju tursku reč', lekcije: [
+    ['1.1', 'Slova koja već znaš', 'ç je č, ş je š, c je dž'], ['1.2', 'Nova slova', 'ı, ö, ü i nečujno ğ'], ['1.3', 'Zašto turski rimuje', 'kako se samoglasnici slažu, bez tabela'], ['1.4', 'Prvo čitanje', 'natpisi sa ulica Istanbula']] },
+  { br: 2, ime: 'Prvi razgovori', umes: 'pozdraviš, predstaviš se, zahvališ i kažeš broj telefona', lekcije: [
+    ['2.1', 'Pozdravi', 'merhaba, günaydın, görüşürüz'], ['2.2', 'Kako si?', 'nasılsın, iyiyim'], ['2.3', 'Predstavljanje', 'benim adım, memnun oldum'], ['2.4', 'Čarobne fraze', 'kolay gelsin, afiyet olsun'], ['2.5', 'Brojevi 0–100', 'telefon, godine, sitne cene']] },
+  { br: 3, ime: 'Osnova rečenice', umes: 'kažeš ko si i šta je šta, pitaš i kažeš „nisam“', lekcije: [
+    ['3.1', 'Ja sam, ti si', 'yorgunum, öğrenciyim'], ['3.2', 'Bez roda i člana', 'on i ona su ista reč'], ['3.3', 'Množina', 'nastavci -ler i -lar'], ['3.4', 'Pitanja', 'jedno malo mi pravi pitanje'], ['3.5', 'Nisam', 'sve što ti treba je değil'], ['3.6', 'Ovo, ono, ko, šta', 'bu, şu, ne, kim, nerede']] },
+  { br: 4, ime: 'Moj svet', umes: 'pričaš o porodici i stvarima i pitaš koliko šta košta', lekcije: [
+    ['4.1', 'Ima i nema', 'var i yok'], ['4.2', 'Moje, tvoje', 'evim, evin'], ['4.3', 'Porodica', 'anne, baba, abla, abi'], ['4.4', 'Opisi i boje', 'kakvo je, koje je boje'], ['4.5', 'Brojevi i cene', 'kaç lira?']] },
+  { br: 5, ime: 'Gde, kuda, odakle', umes: 'pitaš za put, razumeš odgovor i snađeš se u gradu', lekcije: [
+    ['5.1', 'Gde si?', 'evdeyim, İstanbul’dayım'], ['5.2', 'Kuda ideš?', 'eve, İstanbul’a'], ['5.3', 'Odakle si?', 'Belgrad’dan geliyorum'], ['5.4', 'Kako da stignem?', 'sağ, sol, düz'], ['5.5', 'Prevoz u Istanbulu', 'vapur, metro, dolmuş']] },
+  { br: 6, ime: 'Šta radiš?', umes: 'pričaš o svom danu, kažeš koliko je sati i šta voliš', lekcije: [
+    ['6.1', 'Glagoli', 'najčešći glagoli, kroz scene'], ['6.2', 'Sadašnje vreme', 'geliyorum, yapıyorsun'], ['6.3', 'Ne radim, da li radiš?', '„ne“ i pitanje u sadašnjem'], ['6.4', 'Dani i sati', 'saat kaç?'], ['6.5', 'Moj dan', 'od budilnika do serije'], ['6.6', 'Volim i hoću', 'seviyorum, istiyorum']] },
+  { br: 7, ime: 'Juče i sutra', umes: 'ispričaš šta je bilo i šta planiraš', lekcije: [
+    ['7.1', 'Prošlo vreme', 'gittim, yaptım, gördüm'], ['7.2', 'Nisam i da li si?', '„ne“ i pitanje u prošlom'], ['7.3', 'Budućnost', 'gideceğim, yapacağım'], ['7.4', 'Planovi', 'vikend, meseci, godišnja doba']] },
+  { br: 8, ime: 'Turski u životu', umes: 'naručuješ, cenkaš se, uzimaš taksi i razumeš fraze iz serija', lekcije: [
+    ['8.1', 'U kafiću', 'čaj, kafa, račun'], ['8.2', 'U restoranu', 'šta ima danas i ruke ti se pozlatile'], ['8.3', 'Na pijaci i u čaršiji', 'kako da se cenkaš'], ['8.4', 'Taksi i aerodrom', 'adresa, prtljag, pasoš'], ['8.5', 'Kad ti nije dobro', 'apoteka i „šta te boli“'], ['8.6', 'Turski iz serija', 'canım, hadi, vallahi, of ya']] },
+  { br: 9, ime: 'Završetak', umes: 'povežeš sve u jedan dan u Istanbulu i znaš kako dalje', lekcije: [
+    ['9.1', 'Jedan dan u Istanbulu', 'od jutra do večeri, sve naučeno'], ['9.2', 'Šta dalje?', 'kako da nastaviš uz serije i muziku']] },
+];
