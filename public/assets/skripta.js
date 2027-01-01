@@ -109,6 +109,10 @@
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => p.classList.add('otvoren'), 650); } }, { threshold: .7 }).observe(p);
   });
 
+  // karta se odcepi kad se do nje stigne
+  const kd = $('.karta-desno');
+  if (kd) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); kd.classList.add('odcepi'); } }, { threshold: .6 }).observe(kd);
+
   // ---- besplatna lekcija u prozoru ----
   const pl = $('.plejer');
   if (pl) {
