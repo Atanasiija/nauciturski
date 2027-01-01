@@ -6,7 +6,7 @@ const P = process.env.PREVIEW === '1';
 export const put = { dom: process.env.DOM || (P ? 'index.html' : './'), kurs: process.env.KURS || (P ? 'kurs-turskog.html' : 'kurs-turskog') };
 export const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const kupiLink = site.kupi || site.instagram;
-export const kupiTekst = site.kupi ? 'Kupi kurs i postani član' : 'Zaprati i saznaj prvi';
+export const kupiTekst = site.kupi ? 'Kupi kurs i postani član' : 'Zaprati me na Instagramu';
 
 export const logo = (cls = '') => `<span class="logo ${cls}">nauči<b>turski</b></span>`;
 

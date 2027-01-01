@@ -25,7 +25,7 @@
 
   // ---- ulazak sekcija ----
   const ulaz = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vidi'); ulaz.unobserve(e.target); } }), { threshold: .08 });
-  $$('.plocica, .lekcija, .razglednica, .sertifikat, .poklon, .karta, .nivoi li, .mreza, .modul').forEach(e => { e.classList.add('ulaz'); ulaz.observe(e); });
+  $$('.plocica, .lekcija, .razglednica, .sertifikat, .poklon, .paket, .nivoi li, .mreza, .modul').forEach(e => { e.classList.add('ulaz'); ulaz.observe(e); });
 
   const kraj = $('.kraj');
   if (kraj) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { kraj.classList.add('vidi'); o.disconnect(); } }, { threshold: .6 }).observe(kraj);

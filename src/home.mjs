@@ -63,7 +63,7 @@ export const home = `
 
 <section class="o-meni krem" id="o-meni">
   <div class="prica">
-    <div class="selam"><span class="lik">${skica}</span><h2>Selam! Ja sam Atanasija i učiću te turski.</h2></div>
+    <div class="selam"><span class="lik">${skica}</span><h2>Selam! Ja sam Atanasija i naučiću te turski.</h2></div>
     <p class="krupno">Turski nisam naučila iz udžbenika.<br>Naučila sam ga u Istanbulu.</p>
     <p>Tamo sam živela, išla u letnju školu turskog i vraćala se više puta nego što mogu da izbrojim. Zato ti prenosim ono što se stvarno priča: šta kažeš konobaru, kako se javiš komšinici i šta znači ono što u serijama viču na svake dve minute.</p>
     <div class="diploma">${pecat}<p><b>Napredni sertifikat turskog jezika</b>stečen u školi, dok sam bila u Turskoj</p></div>
@@ -78,12 +78,13 @@ export const home = `
 <section class="clan crvena" id="clan">
   <h2>Izaberi nivo i postani član</h2>
   <ul class="nivoi">${kursevi.map(k => `<li${k.spreman ? ' class="tu"' : ''}><b>${k.ime}</b><span>${k.opis}</span><em>${k.spreman ? 'Izabrano' : 'Stiže kasnije'}</em></li>`).join('')}</ul>
-  <div class="karta"><div class="karta-levo">
-      <p class="relacija"><span><b>BEG</b>Beograd</span><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 30Q60 -12 116 30" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg><span><b>IST</b>Istanbul</span></p>
-      <h3>Osnovni nivo turskog</h3><p class="u-karti">U karti je sve ovo:</p>
+  <article class="paket">
+    <div class="paket-slika">${klip('avion', 'Avion leti od kuće do mosta u Istanbulu', 'aktivan')}</div>
+    <div class="paket-tekst"><h3>Osnovni nivo</h3><p>Od prvog slova do prvog pravog razgovora na turskom.</p>
       <ul class="stavke"><li>45 kratkih video lekcija</li><li>Pitanja posle svake lekcije</li><li>Test posle svakog modula</li><li>Priručnik u PDF-u</li><li>Sertifikat sa tvojim imenom</li><li>Nagrada iznenađenja na kraju</li></ul>
-      <a class="veza" href="${put.kurs}">Pogledaj sve lekcije ${strelica}</a>
-    </div><div class="karta-desno">${site.cena ? `<p class="cena"><span>Plaćaš jednom</span><b>${site.cena}</b></p>` : '<p class="uskoro-upis"><span>Upis se otvara</span><b>uskoro!</b></p>'}<a class="dugme tamno" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a><p class="sitno">${site.kupi ? 'Bez mesečne pretplate.' : 'Cenu i početak upisa prvo objavljujem na Instagramu. Plaćaš jednom, bez pretplate.'}</p></div></div>
+      <a class="veza" href="${put.kurs}">Pogledaj sve lekcije ${strelica}</a></div>
+    <div class="paket-kraj">${site.cena ? `<p><b class="iznos">${site.cena}</b>Plaćaš jednom, bez mesečne pretplate.</p>` : '<p><b>Budi među prvima</b>Čim kurs krene, prvo javljam na Instagramu. Plaćaš jednom, bez mesečne pretplate.</p>'}<a class="dugme" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a></div>
+  </article>
 </section>
 
 <section class="mamci roze" id="zvuci-poznato">
