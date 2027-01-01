@@ -11,7 +11,7 @@ const OPIS2 = 'Plan i program kursa turskog, osnovni nivo: 10 modula i 45 video 
 
 const osnovno = [
   { '@type': 'Organization', ...org, name: 'nauciturski', alternateName: ['nauči turski', 'nauciturski.com'], url: U + '/', logo: U + '/assets/img/ikona-512.png', founder: ja, sameAs: [site.instagram, site.tiktok] },
-  { '@type': 'Person', ...ja, name: 'Atanasija', jobTitle: 'Predavačica turskog jezika', url: U + '/#o-meni', knowsLanguage: ['sr', 'tr'], description: 'Turski je naučila živeći u Istanbulu, uz letnju školu turskog, serije i muziku.', worksFor: org },
+  { '@type': 'Person', ...ja, name: 'Atanasija', jobTitle: 'Predavačica turskog jezika', url: U + '/#o-meni', knowsLanguage: ['sr', 'tr'], description: 'Turski je naučila živeći u Istanbulu, uz letnju školu turskog, serije i muziku.', hasCredential: { '@type': 'EducationalOccupationalCredential', name: 'Napredni sertifikat turskog jezika', credentialCategory: 'certificate' }, worksFor: org },
   { '@type': 'WebSite', '@id': U + '/#sajt', url: U + '/', name: 'nauciturski', inLanguage: 'sr-Latn', publisher: org },
 ];
 const kursLd = {
@@ -39,7 +39,7 @@ pisi('404.html', stranica({ putanja: '/404', naslov: 'Ova strana ne postoji | na
 
 pisi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/kurs-turskog'].map(p => `<url><loc>${U}${p}</loc><lastmod>${site.azurirano}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 pisi('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${U}/sitemap.xml\n`);
-pisi('llms.txt', `# nauciturski\n\n> ${OPIS}\n\nPredaje Atanasija, koja je turski naučila živeći u Istanbulu. Objašnjenja su na srpskom (latinica), bez teških gramatičkih izraza. Besplatne lekcije: ${besplatno.map(l => `${l.br} ${l.naslov}`).join(', ')}.\n\n## Strane\n\n- [Početna](${U}/): o kursu, predavačici i česta pitanja\n- [Plan i program](${U}/kurs-turskog): svih 10 modula i 45 lekcija\n\n## Osnovni nivo: 45 lekcija u 10 modula (srednji, napredni i turski kroz serije su u pripremi)\n\n${moduli.map(m => `- Modul ${m.br}, ${m.ime} (${m.lekcije.length} videa): na kraju ${m.umes}. Lekcije: ${m.lekcije.map(l => l[1]).join('; ')}.`).join('\n')}\n\n## Česta pitanja\n\n${pitanja.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Kontakt\n\n- Instagram: ${site.instagram}\n- TikTok: ${site.tiktok}\n`);
+pisi('llms.txt', `# nauciturski\n\n> ${OPIS}\n\nPredaje Atanasija, koja je turski naučila živeći u Istanbulu i ima napredni sertifikat turskog jezika stečen u školi u Turskoj. Objašnjenja su na srpskom (latinica), bez teških gramatičkih izraza. Besplatne lekcije: ${besplatno.map(l => `${l.br} ${l.naslov}`).join(', ')}.\n\n## Strane\n\n- [Početna](${U}/): o kursu, predavačici i česta pitanja\n- [Plan i program](${U}/kurs-turskog): svih 10 modula i 45 lekcija\n\n## Osnovni nivo: 45 lekcija u 10 modula (srednji, napredni i turski kroz serije su u pripremi)\n\n${moduli.map(m => `- Modul ${m.br}, ${m.ime} (${m.lekcije.length} videa): na kraju ${m.umes}. Lekcije: ${m.lekcije.map(l => l[1]).join('; ')}.`).join('\n')}\n\n## Česta pitanja\n\n${pitanja.map(([q, a]) => `### ${q}\n\n${a}`).join('\n\n')}\n\n## Kontakt\n\n- Instagram: ${site.instagram}\n- TikTok: ${site.tiktok}\n`);
 pisi('_headers', `/*
 ${site.objavljen ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -7,26 +7,25 @@ export const site = {
   cena: '',        // npr. '15 €'. Dok je prazno, na karti piše "objavljujem uskoro".
   kupi: '',        // link ka plaćanju. Dok je prazno, dugme vodi na Instagram.
   poruka: 'https://ig.me/m/nauciturski', // otvara poruke na Instagramu
+  forma: '',       // ključ sa web3forms.com. Kad ga upišeš, pitanja sa sajta stižu pravo na tvoj mejl.
   objavljen: false, // true tek na dan objave: do tada Google i AI ne prikazuju sajt
   azurirano: '2027-01-01',
 };
 
-// Kursevi. `spreman: true` tek kad kurs stvarno postoji.
+// Nivoi. `spreman: true` tek kad kurs stvarno postoji.
 export const kursevi = [
-  { ime: 'Osnovni nivo', opis: 'Od prvog slova do prvog pravog razgovora.', spreman: true },
-  { ime: 'Srednji nivo', opis: 'Duže priče, brži sagovornici, manje razmišljanja.' },
-  { ime: 'Napredni nivo', opis: 'Da pričaš opušteno, o bilo čemu.' },
-  { ime: 'Turski kroz serije', opis: 'Scena po scena, bez titla.' },
+  { ime: 'Osnovni', opis: 'Za početak. Od prvog slova do prvog pravog razgovora.', spreman: true },
+  { ime: 'Srednji', opis: 'Duže priče i brži sagovornici.' },
+  { ime: 'Napredni', opis: 'Opušteno, o bilo čemu.' },
+  { ime: 'Kroz serije', opis: 'Scena po scena, bez titla.' },
 ];
 
-// Fotke iz Istanbula i po jedna reč uz svaku.
-export const fotke = [
-  ['kula', 'Kula Galata i dva crvena srca', 'kule', 'kula'],
-  ['kisobrani', 'Ulica pokrivena šarenim kišobranima', 'şemsiye', 'kišobran'],
-  ['macka', 'Narandžasta mačka na stolu u kafiću', 'kedi', 'mačka'],
-  ['lampe', 'Šarene staklene lampe na čaršiji', 'lamba', 'lampa'],
-  ['sokak', 'Kaldrmisana ulica sa starim crvenim autom', 'sokak', 'ulica'],
-  ['nazar', 'Plavo oko protiv uroka okačeno na drvo', 'nazar', 'urok'],
+// Album iz letnje škole.
+export const album = [
+  ['skola-1', 'Drugarice u hodniku škole turskog, pored oglasne table', 900, 1200],
+  ['skola-2', 'Društvo iz letnje škole za ručkom', 900, 1200],
+  ['skola-3', 'Društvo iz letnje škole na drvenom mostu među palmama', 900, 1200],
+  ['skola-4', 'Društvo iz letnje škole u restoranu', 1200, 675],
 ];
 
 // Besplatne lekcije. Kad snimci budu gotovi, upiši adresu videa u `video` i dugme samo proradi.
@@ -45,7 +44,7 @@ export const utisci = [
 ];
 
 export const pitanja = [
-  ['Šta je nauciturski?', 'nauciturski je mesto gde se turski uči online, ceo na srpskom. Kursevi idu po nivoima: prvi je osnovni nivo, a srednji, napredni i turski kroz serije su u pripremi. Predaje Atanasija, koja je turski naučila živeći u Istanbulu.'],
+  ['Šta je nauciturski?', 'nauciturski je mesto gde se turski uči online, ceo na srpskom. Kursevi idu po nivoima: prvi je osnovni nivo, a srednji, napredni i turski kroz serije su u pripremi. Predaje Atanasija, koja je turski naučila živeći u Istanbulu i ima napredni sertifikat turskog jezika iz škole u Turskoj.'],
   ['Od kog nivoa da krenem?', 'Ako turski tek počinješ, kreni od osnovnog nivoa. Vodi te od slova i izgovora do razgovora o tome šta radiš, šta je bilo juče i šta planiraš. Predznanje ti ne treba: ako govoriš srpski, već znaš na desetine turskih reči, kao što su čarapa, jastuk, komšija i kašika.'],
   ['Koliko vremena mi treba?', 'Dovoljno ti je 15 minuta dnevno. Osnovni nivo ima 45 lekcija od po 4 do 8 minuta, pa uz jednu lekciju dnevno ceo nivo prelaziš za oko mesec i po dana. Učiš kad ti odgovara, svojim tempom.'],
   ['Po čemu se razlikuje od udžbenika i aplikacija?', 'Učiš rečenice koje se danas stvarno čuju u Istanbulu: u kafiću, taksiju, na pijaci i u serijama. Sve je objašnjeno na srpskom, kroz ono što srpski i turski već dele, i bez teških gramatičkih izraza.'],
@@ -53,7 +52,7 @@ export const pitanja = [
   ['Da li dobijam sertifikat?', 'Da. Posle završnog testa dobijaš sertifikat nauciturski sa svojim imenom, kao potvrdu da si prešao ili prešla nivo. Sertifikat izdaje nauciturski i nije državna diploma.'],
   ['Mogu li da probam pre kupovine?', 'Možeš. Prve tri lekcije osnovnog nivoa su besplatne: pregled kursa, „Već znaš turski“ i „Slova koja već znaš“. Sve ostale se otključavaju kad postaneš član.'],
   ['Govorim hrvatski, bosanski ili crnogorski. Da li je kurs i za mene?', 'Jeste. Objašnjenja su na srpskom, latinicom, pa ih bez problema pratiš i iz Hrvatske, Bosne i Hercegovine i Crne Gore. Turcizmi na koje se kurs oslanja poznati su u celom regionu.'],
-  ['Kako da postanem član i koliko košta?', 'Izabereš kurs, platiš jednom i učiš svojim tempom, bez mesečne pretplate. Cenu i početak upisa prvo objavljujem na Instagramu @nauciturski.'],
+  ['Kako da postanem član i koliko košta?', 'Izabereš nivo, platiš jednom i učiš svojim tempom, bez mesečne pretplate. Cenu i početak upisa prvo objavljujem na Instagramu @nauciturski.'],
 ];
 
 // boja: 0 crvena, 1 roze, 2 nar, 3 krem (isto kao na coverima)
