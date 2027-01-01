@@ -153,7 +153,7 @@
       const r = await fetch(`https://app.kit.com/forms/${nf.dataset.forma}/subscriptions`, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(nf) }), j = await r.json();
       if (j.status === 'quarantined' && j.url) return location.assign(j.url); // Kit traži potvrdu da nije robot
       if (!r.ok || j.status !== 'success') throw 0;
-      nf.reset(); nf.closest('.pisma').classList.add('poslato'); s.textContent = 'Još samo jedan korak: otvori mejl koji ti je stigao i potvrdi prijavu.';
+      nf.reset(); nf.closest('.pisma').classList.add('poslato'); s.textContent = 'Hoş geldin, tu si! Od sada ti pišem na mejl. Ako ne vidiš moje pismo, pogledaj i Spam.';
     } catch { s.textContent = 'Nešto je zapelo. Pokušaj ponovo ili mi piši na Instagramu.'; }
     b.disabled = false;
   });
