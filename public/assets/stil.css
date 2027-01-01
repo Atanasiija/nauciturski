@@ -29,7 +29,7 @@ section{padding:var(--vazduh) var(--ivica);position:relative}section>*{max-width
 .lukovi{position:absolute}.intro{display:none}
 .wm{font:800 1em/1 Outfit,sans-serif;letter-spacing:-.025em;color:#fff;white-space:nowrap}.wm>i{display:inline-block;width:.225em;height:.225em;border-radius:50%;background:var(--zuta);margin-left:.06em}
 .js:not(.bez-intro) .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:60;overflow:hidden;animation:kraj-uvoda 0s 2.75s forwards}
-.krilo{position:absolute;top:0;bottom:0;width:50.2%;background:var(--kraj);will-change:transform}.krilo::after{content:"";position:absolute;inset:clamp(16px,3.4vw,44px);border:3px solid rgb(247 217 221/.13);border-radius:10px}
+.krilo{position:absolute;top:0;bottom:0;width:50.2%;background:var(--kraj);will-change:transform}
 .krilo.levo{left:0;animation:levo .85s 1.8s cubic-bezier(.75,0,.2,1) forwards}.krilo.desno{right:0;animation:desno .85s 1.8s cubic-bezier(.75,0,.2,1) forwards}
 @keyframes levo{to{transform:translateX(-101%)}}@keyframes desno{to{transform:translateX(101%)}}@keyframes kraj-uvoda{to{visibility:hidden}}
 .intro-rec{position:relative;font-size:clamp(3.4rem,11.5vw,10rem);text-align:center;animation:nestani .3s 1.72s forwards}.intro-rec .wm{display:block}.intro-rec b{display:inline-block;font-weight:800;animation:slovo .5s calc(.12s + var(--i)*.045s) var(--skok) backwards}.intro-rec .wm>i{animation:kap .55s .72s var(--skok) backwards}
