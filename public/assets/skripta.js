@@ -103,13 +103,17 @@
     k.addEventListener('pointermove', e => { const r = k.getBoundingClientRect(); p.style.transform = `rotateX(${((e.clientY - r.top) / r.height - .5) * -12}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 14}deg)`; });
     k.addEventListener('pointerleave', () => { p.style.transform = ''; });
   });
-  $$('.poklon').forEach(p => p.addEventListener('click', () => p.classList.toggle('otvoren')));
+  // poklon se sam otvori kad se do njega stigne
+  $$('.poklon').forEach(p => {
+    p.addEventListener('click', () => p.classList.toggle('otvoren'));
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => p.classList.add('otvoren'), 650); } }, { threshold: .7 }).observe(p);
+  });
 
   // ---- besplatna lekcija u prozoru ----
   const pl = $('.plejer');
   if (pl) {
     const v = $('video', pl);
-    $$('[data-video]').forEach(b => b.addEventListener('click', () => { v.src = b.dataset.video; pl.showModal(); tisina(true); v.play().catch(() => {}); }));
+    $$('[data-video]').forEach(b => b.closest('.lekcija').addEventListener('click', () => { v.src = b.dataset.video; pl.showModal(); tisina(true); v.play().catch(() => {}); }));
     pl.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); tisina(false); });
   }
 

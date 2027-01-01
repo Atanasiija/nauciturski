@@ -1,6 +1,8 @@
 import { site, besplatno, utisci, pitanja, kursevi, album } from './data.mjs';
 import { put, klip, pitanjaHtml, kupiLink, kupiTekst, logo } from './layout.mjs';
+import { readFileSync } from 'node:fs';
 import { hero, mapa, poklon, pecat } from './scene.mjs';
+const skica = readFileSync(new URL('./skica.svg', import.meta.url), 'utf8');
 
 // problem, klip, opis klipa, turski odgovor, prevod
 const mamci = [
@@ -34,7 +36,7 @@ export const home = `
     <button class="rec r1" type="button" data-prevod="Ajde!"><span lang="tr">Hadi!</span></button>
     <button class="rec r2" type="button" data-prevod="Jedan čaj?"><span lang="tr">Bir çay?</span></button>
     <button class="rec r3" type="button" data-prevod="Polako"><span lang="tr">Yavaş yavaş</span></button>
-    <p class="klikni">dodirni reči i saznaj šta znače</p>
+    <p class="klikni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a1.8 1.8 0 0 1 3.6 0v5l5 1.2q2 .6 1.6 2.8l-.9 4.4q-.5 2.6-3 2.6h-3.2q-1.5 0-2.5-1.2L5.5 15q-.8-1.3.4-2.1t2.2.3L9 14z"/></svg>Dodirni reči i saznaj šta znače</p>
   </div>
 </section>
 
@@ -61,8 +63,8 @@ export const home = `
 
 <section class="o-meni krem" id="o-meni">
   <div class="prica">
-    <h2>Selam! Ja sam Atanasija i učiću te turski.</h2>
-    <p class="krupno">Turski nisam naučila iz udžbenika. Naučila sam ga u Istanbulu.</p>
+    <div class="selam"><span class="lik">${skica}</span><h2>Selam! Ja sam Atanasija i učiću te turski.</h2></div>
+    <p class="krupno">Turski nisam naučila iz udžbenika.<br>Naučila sam ga u Istanbulu.</p>
     <p>Tamo sam živela, išla u letnju školu turskog i vraćala se više puta nego što mogu da izbrojim. Zato ti prenosim ono što se stvarno priča: šta kažeš konobaru, kako se javiš komšinici i šta znači ono što u serijama viču na svake dve minute.</p>
     <div class="diploma">${pecat}<p><b>Napredni sertifikat turskog jezika</b>stečen u školi, dok sam bila u Turskoj</p></div>
     <p class="naglas">Govorim tečno, a u Turskoj me zbog izgovora često zamene za svoju.</p>
@@ -81,7 +83,7 @@ export const home = `
       <h3>Osnovni nivo turskog</h3><p class="u-karti">U karti je sve ovo:</p>
       <ul class="stavke"><li>45 kratkih video lekcija</li><li>Pitanja posle svake lekcije</li><li>Test posle svakog modula</li><li>Priručnik u PDF-u</li><li>Sertifikat sa tvojim imenom</li><li>Nagrada iznenađenja na kraju</li></ul>
       <a class="veza" href="${put.kurs}">Pogledaj sve lekcije ${strelica}</a>
-    </div><div class="karta-desno"><p class="cena"><span>${site.cena ? 'Plaćaš jednom' : 'Upis se otvara'}</span><b>${site.cena || 'uskoro'}</b></p><a class="dugme" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a><p class="sitno">${site.kupi ? 'Bez mesečne pretplate.' : 'Cenu i početak upisa prvo objavljujem na Instagramu. Plaćaš jednom, bez pretplate.'}</p></div></div>
+    </div><div class="karta-desno">${site.cena ? `<p class="cena"><span>Plaćaš jednom</span><b>${site.cena}</b></p>` : '<p class="uskoro-upis"><span>Upis se otvara</span><b>uskoro!</b></p>'}<a class="dugme tamno" href="${kupiLink}"${site.kupi ? '' : ' rel="noopener"'}>${kupiTekst}</a><p class="sitno">${site.kupi ? 'Bez mesečne pretplate.' : 'Cenu i početak upisa prvo objavljujem na Instagramu. Plaćaš jednom, bez pretplate.'}</p></div></div>
 </section>
 
 <section class="mamci roze" id="zvuci-poznato">
