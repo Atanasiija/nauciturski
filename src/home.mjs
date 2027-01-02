@@ -67,7 +67,7 @@ export const home = `
   <div class="prica">
     <div class="selam"><span class="lik">${skica}</span><h2>Selam! Ja sam Atanasija i naučiću te turski.</h2></div>
     <p class="krupno">Turski nisam naučila iz udžbenika.<br>Naučila sam ga u Istanbulu.</p>
-    <p>Tamo sam živela, išla u letnju školu turskog i vraćala se više puta nego što mogu da izbrojim. Zato ti prenosim ono što se stvarno priča: šta kažeš konobaru, kako se javiš komšinici i šta znači ono što u serijama viču na svake dve minute.</p>
+    <p>Tamo sam živela, išla u letnju školu turskog i vraćala se više puta nego što mogu da izbrojim. Zato ti prenosim ono što se stvarno priča: šta kažeš konobaru, kako se javiš komšinici i šta znači ono što u serijama viču na svaka dva minuta.</p>
     <div class="diploma">${pecat}<p><b>Napredni sertifikat turskog jezika</b>stečen u školi, dok sam bila u Turskoj</p></div>
     <p class="naglas">Kad progovorim turski, ljudi u Turskoj često pomisle da sam baš odatle.</p>
   </div>
