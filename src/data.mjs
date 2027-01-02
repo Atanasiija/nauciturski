@@ -11,7 +11,7 @@ export const site = {
   forma: '',       // ključ sa web3forms.com. Kad ga upišeš, pitanja sa sajta stižu pravo na tvoj mejl.
   newsletter: '10428281', // broj forme sa kit.com. Dok je prazno, dugme u odeljku za zajednicu otvara gotov mejl za prijavu.
   objavljen: true, // false sakriva sajt od Google-a i AI pretrage
-  azurirano: '2027-01-01',
+  azurirano: '2027-01-02',
 };
 
 // Nivoi. `spreman: true` tek kad kurs stvarno postoji.
@@ -48,12 +48,12 @@ export const utisci = [
 export const pitanja = [
   ['Šta je nauciturski?', 'nauciturski je mesto gde se turski uči online, ceo na našem jeziku. Kursevi idu po nivoima: prvi je osnovni nivo, a srednji, napredni i turski kroz serije su u pripremi. Predaje Atanasija, koja je turski naučila živeći u Istanbulu i ima napredni sertifikat turskog jezika iz škole u Turskoj.'],
   ['Od kog nivoa da krenem?', 'Ako turski tek počinješ, kreni od osnovnog nivoa. Vodi te od slova i izgovora do razgovora o tome šta radiš, šta je bilo juče i šta planiraš. Predznanje ti ne treba: već sad znaš na desetine turskih reči, kao što su čarapa, jastuk, komšija i kašika.'],
-  ['Koliko vremena mi treba?', 'Dovoljno ti je 15 minuta dnevno. Osnovni nivo ima 45 lekcija od po 4 do 8 minuta, pa uz jednu lekciju dnevno ceo nivo prelaziš za oko mesec i po dana. Učiš kad ti odgovara, svojim tempom.'],
+  ['Kako da naučim turski od kuće i koliko vremena mi treba?', 'Dovoljno ti je 15 minuta dnevno. Osnovni nivo ima 45 lekcija od po 4 do 8 minuta, pa uz jednu lekciju dnevno ceo nivo prelaziš za oko mesec i po dana. Učiš kad ti odgovara, svojim tempom.'],
   ['Po čemu se razlikuje od udžbenika i aplikacija?', 'Učiš turski koji se stvarno priča. Rečenice su iz kafića, taksija, sa pijace i iz serija. Sve je objašnjeno na našem jeziku, kroz reči koje već delimo sa turskim, i bez teških gramatičkih izraza.'],
-  ['Da li je turski težak za nas?', 'Lakši je nego što izgleda. Turski se čita kako se piše, nema muški, ženski i srednji rod, a kod nas već postoji mnogo reči iz turskog. Za nastavke, koji traže najviše vežbe, kurs ima najviše primera.'],
+  ['Da li je turski jezik težak za učenje?', 'Lakši je nego što izgleda. Turski se čita kako se piše, nema muški, ženski i srednji rod, a kod nas već postoji mnogo reči iz turskog. Za nastavke, koji traže najviše vežbe, kurs ima najviše primera.'],
   ['Da li dobijam sertifikat?', 'Da, sa tvojim imenom. Posle završnog testa dobijaš sertifikat nauciturski, kao potvrdu da si prešao ili prešla nivo. Sertifikat izdaje nauciturski i nije državna diploma.'],
   ['Mogu li da probam pre kupovine?', 'Naravno, prve tri lekcije su besplatne. To su pregled kursa, „Već znaš turski“ i „Slova koja već znaš“ iz osnovnog nivoa. Sve ostale se otključavaju kad postaneš član.'],
-  ['Govorim hrvatski, bosanski ili crnogorski. Da li je kurs i za mene?', 'Jeste, bez problema ga pratiš. Sve je objašnjeno na našem jeziku, latinicom, a turske reči na koje se kurs oslanja poznate su i u Hrvatskoj, Bosni i Hercegovini i Crnoj Gori.'],
+  ['Govorim hrvatski, bosanski ili crnogorski. Da li je kurs i za mene?', 'Jeste, bez problema ga pratiš, svejedno da li tražiš kurs ili tečaj turskog. Sve je objašnjeno na našem jeziku, latinicom, a turske reči na koje se kurs oslanja poznate su i u Hrvatskoj, Bosni i Hercegovini i Crnoj Gori.'],
   ['Kako da postanem član i koliko košta?', 'Izabereš nivo, platiš jednom i učiš svojim tempom. Nema mesečne pretplate. Cenu i početak upisa prvo objavljujem na Instagramu @nauciturski.'],
 ];
 

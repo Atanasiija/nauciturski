@@ -7,7 +7,7 @@ const katanac = '<span class="znak zak"><svg viewBox="0 0 24 24" aria-hidden="tr
 export const course = `
 <section class="k-hero crvena">
   <div><p class="nivo">Osnovni nivo</p><h1>Od „merhaba“ do celog dana na turskom</h1>
-  <p class="uvod">45 kratkih videa u 10 modula. Petnaest minuta dnevno, i za mesec i po dana pričaš o sebi, naručuješ, cenkaš se i hvataš fraze iz serija.</p>
+  <p class="uvod">Turski za početnike u 45 kratkih videa i 10 modula. Petnaest minuta dnevno, i za mesec i po dana pričaš o sebi, naručuješ, cenkaš se i hvataš fraze iz serija.</p>
   <div class="dugmad"><a class="dugme" href="${put.dom}#clan">Postani član</a><a class="dugme prazno" href="${put.dom}#besplatno">Probaj besplatno</a></div></div>
   <div class="k-slika okvir">${klip('avion', 'Avion leti od kuće do mosta u Istanbulu', 'aktivan')}</div>
 </section>

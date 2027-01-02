@@ -6,8 +6,8 @@ import { home } from './src/home.mjs';
 import { course } from './src/course.mjs';
 
 const U = site.url, ja = { '@id': U + '/#atanasija' }, org = { '@id': U + '/#nauciturski' }, kurs = { '@id': U + '/#kurs' };
-const OPIS = 'Online kurs turskog na našem jeziku, po nivoima: kratki videi, testovi i sertifikat. Uči turski koji se stvarno priča u Istanbulu. Prve 3 lekcije su besplatne.';
-const OPIS2 = 'Plan i program kursa turskog, osnovni nivo: 10 modula i 45 video lekcija, od slova i izgovora do cenkanja, taksija i fraza iz serija. Pogledaj sve teme.';
+const OPIS = 'Online kurs turskog, ceo na našem jeziku: kratki videi, testovi i sertifikat. Uči turski koji se stvarno priča u Istanbulu. Prve 3 lekcije su besplatne.';
+const OPIS2 = 'Turski jezik za početnike: 45 kratkih video lekcija u 10 modula, od slova i izgovora do cenkanja, taksija i fraza iz serija. Pogledaj ceo plan kursa.';
 
 const osnovno = [
   { '@type': 'Organization', ...org, name: 'nauciturski', alternateName: ['nauči turski', 'nauciturski.com'], url: U + '/', logo: U + '/assets/img/ikona-512.png', founder: ja, email: site.mejl, sameAs: [site.instagram, site.tiktok] },
@@ -32,8 +32,8 @@ mkdirSync('dist', { recursive: true });
 cpSync('public', 'dist', { recursive: true });
 const pisi = (f, s) => writeFileSync('dist/' + f, s);
 
-pisi('index.html', stranica({ putanja: '/', naslov: 'Online kurs turskog jezika | nauciturski', opis: OPIS, klasa: 'pocetna', intro: true, telo: home, graf: [...osnovno, kursLd, faqLd(pitanja, U + '/')] }));
-pisi('kurs-turskog.html', stranica({ putanja: '/kurs-turskog', naslov: 'Kurs turskog, osnovni nivo: plan i program | nauciturski', opis: OPIS2, klasa: 'kurs', telo: course,
+pisi('index.html', stranica({ putanja: '/', naslov: 'Kurs turskog jezika online uz video lekcije | nauciturski', opis: OPIS, klasa: 'pocetna', intro: true, telo: home, graf: [...osnovno, kursLd, faqLd(pitanja, U + '/')] }));
+pisi('kurs-turskog.html', stranica({ putanja: '/kurs-turskog', naslov: 'Turski jezik za početnike: 45 video lekcija | nauciturski', opis: OPIS2, klasa: 'kurs', telo: course,
   graf: [...osnovno, kursLd, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Početna', item: U + '/' }, { '@type': 'ListItem', position: 2, name: 'Plan i program', item: U + '/kurs-turskog' }] }] }));
 pisi('404.html', stranica({ putanja: '/404', naslov: 'Ova strana ne postoji | nauciturski', opis: 'Strana nije pronađena.', robots: 'noindex', koren: '/', klasa: 'greska', telo: `<section class="k-kraj crvena"><h1 lang="tr">Yok!</h1><p>To na turskom znači „nema“. Ove strane nema, ali kurs je tu.</p><div class="dugmad"><a class="dugme" href="/">Nazad na početnu</a><a class="dugme prazno" href="/${put.kurs}">Plan kursa</a></div></section>` }));
 
